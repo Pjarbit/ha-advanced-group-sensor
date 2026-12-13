@@ -1,5 +1,5 @@
 """Advanced Group Sensor integration."""
-# Integration version: 1.1.9
+# Integration version: 1.1.10
 import logging
 import os
 import time
