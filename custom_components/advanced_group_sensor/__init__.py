@@ -1,10 +1,10 @@
 """Advanced Group Sensor integration."""
-# Integration version: 1.1.10
+# Integration version: 1.1.11
 import logging
 import os
 import time
 from homeassistant.config_entries import ConfigEntry, SOURCE_IMPORT
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, valid_entity_id
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.components import frontend, websocket_api
 from homeassistant.components.http import StaticPathConfig
@@ -27,6 +27,49 @@ PLATFORMS = ["sensor", "button"]
 
 def _tasks_key(entry_id: str) -> str:
     return f"{entry_id}_tasks"
+
+
+def _sensor_entity_ids(name: str) -> dict[str, str]:
+    """Map each renameable sensor's unique_id suffix to its entity_id for `name`."""
+    return {"": f"sensor.{name}", "_count": f"sensor.{name}_fault_count"}
+
+
+def _rename_error(hass: HomeAssistant, entry: ConfigEntry, new_name: str) -> str | None:
+    """Return an error key if this entry's sensors cannot be renamed to `new_name`."""
+    if not new_name or not valid_entity_id(f"sensor.{new_name}"):
+        return "invalid_name"
+    if any(
+        other.entry_id != entry.entry_id and other.data.get("name") == new_name
+        for other in hass.config_entries.async_entries(DOMAIN)
+    ):
+        return "already_configured"
+    ent_reg = er.async_get(hass)
+    for suffix, new_id in _sensor_entity_ids(new_name).items():
+        own_id = ent_reg.async_get_entity_id(
+            "sensor", DOMAIN, f"advanced_group_sensor_{entry.entry_id}{suffix}"
+        )
+        if new_id == own_id:
+            continue
+        if ent_reg.async_is_registered(new_id) or hass.states.get(new_id) is not None:
+            return "entity_already_exists"
+    return None
+
+
+def _rename_sensor_entities(hass: HomeAssistant, entry: ConfigEntry, new_name: str) -> None:
+    """Point this entry's group sensor and fault count at sensor.<new_name>.
+
+    The entity registry keeps an entity's entity_id across restarts, so
+    changing the saved name alone never renamed the entities, and the panel,
+    which looks the sensor up as sensor.<name>, then found nothing.
+    """
+    ent_reg = er.async_get(hass)
+    for suffix, new_id in _sensor_entity_ids(new_name).items():
+        own_id = ent_reg.async_get_entity_id(
+            "sensor", DOMAIN, f"advanced_group_sensor_{entry.entry_id}{suffix}"
+        )
+        if own_id and own_id != new_id:
+            ent_reg.async_update_entity(own_id, new_entity_id=new_id)
+            _LOGGER.info("Renamed %s to %s", own_id, new_id)
 
 
 
@@ -242,6 +285,15 @@ async def websocket_save_config(hass, connection, msg):
     try:
         new_data = {**entry.data, **msg["data"]}
 
+        old_name = entry.data.get("name", "")
+        new_name = new_data.get("name", "")
+        renamed = new_name != old_name
+        if renamed:
+            error = _rename_error(hass, entry, new_name)
+            if error:
+                connection.send_error(msg["id"], error, _DUPLICATE_ERRORS[error])
+                return
+
         # Task trackers: clean the list, then decide if entities must be rebuilt.
         # Adding, removing, or renaming a task changes which button/sensor
         # entities exist, so the entry is reloaded. Other edits apply live.
@@ -254,6 +306,9 @@ async def websocket_save_config(hass, connection, msg):
         needs_reload = old_shape != new_shape
 
         hass.config_entries.async_update_entry(entry, data=new_data)
+
+        if renamed:
+            _rename_sensor_entities(hass, entry, new_name)
 
         if needs_reload:
             # Drop registry entries for deleted tasks so they don't linger as "unavailable"
