@@ -1,5 +1,5 @@
 """Advanced Group Sensor integration."""
-# Integration version: 1.1.9
+# Integration version: 1.1.10
 import logging
 import os
 import time
@@ -11,6 +11,7 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.helpers import entity_registry as er
 import voluptuous as vol
 from .const import DOMAIN, COLOR_MAP, RELEVANT_DOMAINS
+from .helpers import safe_attributes
 from .tasks import TaskManager, normalize_tasks
 from .config_flow import SKIP_REASONS, name_error
 from .import_helpers import MAX_FILE_BYTES, clean_name, parse_export
@@ -213,7 +214,7 @@ async def websocket_get_states(hass, connection, msg):
     states = {
         state.entity_id: {
             "state": state.state,
-            "attributes": dict(state.attributes),
+            "attributes": safe_attributes(state.entity_id, state.attributes),
             "friendly_name": state.attributes.get("friendly_name", state.entity_id),
         }
         for state in hass.states.async_all()
