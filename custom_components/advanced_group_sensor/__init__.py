@@ -1,5 +1,5 @@
 """Advanced Group Sensor integration."""
-# Integration version: 1.1.12
+# Integration version: 1.1.14
 import logging
 import os
 import time
@@ -284,6 +284,13 @@ async def websocket_save_config(hass, connection, msg):
 
     try:
         new_data = {**entry.data, **msg["data"]}
+
+        # Clean the name with the same rules as Add Sensor and Import
+        # (lowercase, spaces -> underscores, only a-z 0-9 _). Without this a
+        # name like "Orbit Sprinklers" reached the rename check as-is, failed
+        # valid_entity_id, and Save was refused with "invalid_name".
+        if "name" in msg["data"]:
+            new_data["name"] = clean_name(new_data.get("name"))
 
         old_name = entry.data.get("name", "")
         new_name = new_data.get("name", "")
