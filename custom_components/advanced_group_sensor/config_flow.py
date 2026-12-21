@@ -12,7 +12,7 @@ _LOGGER = logging.getLogger(__name__)
 
 # Why a sensor in an import file can't be created right now (shown in the panel).
 SKIP_REASONS = {
-    "invalid_name": "the name is not valid",
+    "invalid_name": "the name has no lowercase letters, numbers or underscores",
     "already_configured": "an Advanced Group Sensor with this name already exists",
     "entity_already_exists": (
         "sensor.{name} is still in use - rename the Combined Notifications "

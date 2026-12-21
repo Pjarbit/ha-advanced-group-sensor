@@ -16,7 +16,7 @@
     },
     "error": {
       "already_configured": "A sensor with this name already exists.",
-      "invalid_name": "Name must contain at least one valid character (letters, numbers, underscores).",
+      "invalid_name": "Name can only use lowercase letters, numbers and underscores, and can't be empty.",
       "entity_already_exists": "This sensor name already exists in Home Assistant. Please choose a different name."
     },
     "abort": {

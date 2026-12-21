@@ -431,7 +431,7 @@ async def websocket_task_undo(hass, connection, msg):
 
 
 _DUPLICATE_ERRORS = {
-    "invalid_name": "Name must contain at least one letter, number or underscore.",
+    "invalid_name": "Name can only use lowercase letters, numbers and underscores, and can't be empty.",
     "already_configured": "An Advanced Group Sensor with this name already exists.",
     "entity_already_exists": "That name is already used by another entity in Home Assistant.",
 }
