@@ -121,6 +121,8 @@ The panel has five tabs: **General**, **Individual**, **Groups**, **Tasks** and 
 
 > The screenshots below were taken in Combined Notifications. The AGS panel is laid out the same way; only the header and the extra tabs differ.
 
+The panel follows the language in your Home Assistant profile. English and German are included, and every other language sees English. To add one, copy the `de` block of `TRANSLATIONS` in `panel_lit.js` and translate the right-hand side.
+
 ### General Tab
 
 ![General Tab](media/01_general_tab.png)
