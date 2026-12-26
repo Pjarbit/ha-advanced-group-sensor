@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Advanced Group Sensor",
+        "description": "Erstelle einen neuen erweiterten Gruppensensor. Bedingungen und Darstellung kannst du nach der Einrichtung konfigurieren.",
+        "data": {
+          "name": "Name des Sensors",
+          "friendly_sensor_name": "Anzeigename"
+        },
+        "data_description": {
+          "name": "Nur Kleinbuchstaben und Unterstriche, keine Leerzeichen. Daraus wird die Entitäts-ID des Sensors.",
+          "friendly_sensor_name": "Optional – wird in Dashboards anstelle des Sensornamens angezeigt."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Ein Sensor mit diesem Namen existiert bereits.",
+      "invalid_name": "Der Name darf nur Kleinbuchstaben, Ziffern und Unterstriche enthalten und nicht leer sein.",
+      "entity_already_exists": "Dieser Sensorname existiert in Home Assistant bereits. Bitte wähle einen anderen Namen."
+    },
+    "abort": {
+      "already_configured": "Dieser Sensor ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen für Advanced Group Sensor",
+        "description": "**[Konfigurationspanel öffnen]({panel_url})**\n\nÜber den Link oben öffnest du das vollständige Konfigurationspanel (Farben, Symbole, Bedingungen usw.).\n\n**DAMIT DEINE KARTEN MIT DER ATTRIBUT-OPTION FUNKTIONIEREN, MUSST DU FOLGENDES ÄNDERN:**\n\n**states('sensor.YOUR_SENSOR_NAME')** → **state_attr('sensor.YOUR_SENSOR_NAME', 'alert_list')**\n\nDer Zustand des Sensors ist dann nur noch „on“ oder „off“, und die vollständige Liste der Meldungen steht im Attribut alert_list (ohne die Grenze von 255 Zeichen). Empfohlen für große Installationen.",
+        "data": {
+          "use_attributes": "Attribut-Modus aktivieren (empfohlen für große Installationen)"
+        },
+        "data_description": {
+          "use_attributes": "Wenn aktiviert: Der Zustand des Sensors ist nur noch „on“ oder „off“, die vollständige Liste der Meldungen steht im Attribut alert_list (ohne die Grenze von 255 Zeichen). Standardmäßig aus – bestehende Automationen und Karten sind nicht betroffen."
+        },
+        "submit": "Speichern"
+      }
+    },
+    "abort": {}
+  }
+}
