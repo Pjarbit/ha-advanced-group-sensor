@@ -1014,6 +1014,269 @@ const NAMED_GROUP_DOMAINS = new Set(
 );
 
 // ---------------------------------------------------------------------------
+// Translations. The English texts stay where they are used, inside _t("...").
+// To add a language, copy the "de" block and translate the right-hand side.
+// Keep {name} placeholders. Texts that are missing here are shown in English.
+// ---------------------------------------------------------------------------
+const TRANSLATIONS = {
+  de: {
+    "Failed to load config: {error}": "Konfiguration konnte nicht geladen werden: {error}",
+    "Failed to save: {error}": "Speichern fehlgeschlagen: {error}",
+    "Search entities...": "Entitäten suchen …",
+    "No entities found": "Keine Entitäten gefunden",
+    "Smart Group: {keyword}": "Smarte Gruppe: {keyword}",
+    "Smart Group": "Smarte Gruppe",
+    "Loading configuration...": "Konfiguration wird geladen …",
+    "⚙ ADVANCED GROUP SENSOR — CONFIGURATION": "⚙ ADVANCED GROUP SENSOR – KONFIGURATION",
+    "General": "Allgemein",
+    "Individual": "Einzeln",
+    "{count} Active": "{count} aktiv",
+    "{count} Paused": "{count} pausiert",
+    "Groups": "Gruppen",
+    "{count} Groups": "{count} Gruppen",
+    "{count} Entities": "{count} Entitäten",
+    "Tasks": "Aufgaben",
+    "{count} Tasks": "{count} Aufgaben",
+    "{count} Alerting": "{count} mit Alarm",
+    "Overview": "Übersicht",
+    "{count} Monitored": "{count} überwacht",
+    "conditions": "Bedingungen",
+    "entities": "Entitäten",
+    "paused": "pausiert",
+    "alert": "Alarm",
+    "✓ Saved": "✓ Gespeichert",
+    "Cancel": "Abbrechen",
+    "Close Window": "Fenster schließen",
+    "Saving...": "Wird gespeichert …",
+    "Save Changes": "Änderungen speichern",
+    "✓ Exported {file}": "✓ {file} exportiert",
+    "This will replace ALL current settings and conditions with the backup from \"{file}\". Are you sure?": "Alle aktuellen Einstellungen und Bedingungen werden durch die Sicherung aus „{file}“ ersetzt. Fortfahren?",
+    "✓ Restored from {file}": "✓ Aus {file} wiederhergestellt",
+    "✗ Failed to read backup: {error}": "✗ Sicherung konnte nicht gelesen werden: {error}",
+    "Name for the new sensor? (A copy of the last saved version of this sensor is created.)": "Wie soll der neue Sensor heißen? (Kopiert wird die zuletzt gespeicherte Fassung dieses Sensors.)",
+    "✓ Created {sensor}. Open it from Settings → Devices & Services → Advanced Group Sensor.": "✓ {sensor} angelegt. Du öffnest ihn unter Einstellungen → Geräte & Dienste → Advanced Group Sensor.",
+    "✗ Could not duplicate: {error}": "✗ Duplizieren fehlgeschlagen: {error}",
+    "✗ Select at least one sensor.": "✗ Wähle mindestens einen Sensor.",
+    "✓ Created {count} sensor(s): {names}.": "✓ {count} Sensor(en) angelegt: {names}.",
+    "none": "keine",
+    "Skipped: {sensors}.": "Übersprungen: {sensors}.",
+    "You can delete this import sensor now.": "Diesen Import-Sensor kannst du jetzt löschen.",
+    "✗ Import failed: {error}": "✗ Import fehlgeschlagen: {error}",
+    "Each sensor keeps its original name. Nothing in Combined Notifications is changed.": "Jeder Sensor behält seinen Namen. In Combined Notifications wird nichts geändert.",
+    "{count} conditions": "{count} Bedingungen",
+    "⚠ Compatibility mode was ON in Combined Notifications. AGS has no compatibility mode.": "⚠ In Combined Notifications war der Kompatibilitätsmodus an. AGS hat keinen Kompatibilitätsmodus.",
+    "Can't import yet: {reason}": "Import noch nicht möglich: {reason}",
+    "⬆ Import {count} selected": "⬆ {count} ausgewählte importieren",
+    "Sensor Identity": "Name des Sensors",
+    "Your Sensor Name": "Interner Name",
+    "e.g. advanced_group_sensor_1": "z. B. advanced_group_sensor_1",
+    "✎ Rename": "✎ Umbenennen",
+    "Your sensor will be created as:": "Dein Sensor heißt dann:",
+    "Lowercase letters, numbers and underscores only. Spaces become underscores and capitals become lowercase.": "Nur Kleinbuchstaben, Ziffern und Unterstriche. Leerzeichen werden zu Unterstrichen, Großbuchstaben zu Kleinbuchstaben.",
+    "⚠ Rename this sensor?": "⚠ Diesen Sensor umbenennen?",
+    "Renaming will change the entity ID from {entity} to a new name. Before renaming, update any references in:": "Beim Umbenennen bekommt die Entitäts-ID {entity} einen neuen Namen. Passe vorher alle Stellen an, die sie verwenden:",
+    "Dashboard cards": "Karten in Dashboards",
+    "Automations & scripts": "Automationen und Skripte",
+    "After saving, go to {page}, find this device, click the pencil icon, and update the entity ID to match. Then reload the integration from the same page using the three-dot menu → Reload.": "Öffne nach dem Speichern {page}, suche dieses Gerät, klicke auf den Stift und passe die Entitäts-ID an. Lade danach auf derselben Seite die Integration über das Drei-Punkte-Menü neu.",
+    "Settings → Devices & Services → Advanced Group Sensor": "Einstellungen → Geräte & Dienste → Advanced Group Sensor",
+    "I understand, rename it": "Verstanden, umbenennen",
+    "Friendly Display Name": "Anzeigename",
+    "e.g. Home Security": "z. B. Sicherheit im Haus",
+    "All Clear State": "Zustand „Alles in Ordnung“",
+    "All Clear Text": "Text für „Alles in Ordnung“",
+    "In Attribute Mode the sensor state is on/off. These values (text, colors, and icons) are still available as attributes so you can use them in cards when the fault count is 0.": "Im Attributmodus ist der Zustand des Sensors an oder aus. Texte, Farben und Icons stehen weiter als Attribute bereit und lassen sich in Karten nutzen, wenn nichts gemeldet ist.",
+    "All Clear Icon": "Icon für „Alles in Ordnung“",
+    "mdi:hand-okay, mdi:shield-check, etc.": "mdi:hand-okay, mdi:shield-check usw.",
+    "Alert Icon": "Icon bei Alarm",
+    "mdi:alert, mdi:exclamation-thick, etc.": "mdi:alert, mdi:exclamation-thick usw.",
+    "Colors": "Farben",
+    "All Clear Background": "Hintergrund, alles in Ordnung",
+    "Alert Background": "Hintergrund bei Alarm",
+    "All Clear Text Color": "Textfarbe, alles in Ordnung",
+    "Alert Text Color": "Textfarbe bei Alarm",
+    "All Clear Icon Color": "Icon-Farbe, alles in Ordnung",
+    "Alert Icon Color": "Icon-Farbe bei Alarm",
+    "Display Options": "Anzeige",
+    "Hide title in all-clear state": "Titel ausblenden, wenn alles in Ordnung ist",
+    "Shows only the icon when everything is OK": "Zeigt dann nur das Icon",
+    "Hide title in alert state": "Titel bei Alarm ausblenden",
+    "Shows only the icon and condition list when alerting": "Zeigt bei Alarm nur das Icon und die Liste der Bedingungen",
+    "Backup & Restore": "Sichern und Wiederherstellen",
+    "Export saves all conditions, groups, and settings to a JSON file. To restore, create a new sensor with the same name, open its panel, and import the backup file. Duplicate Sensor makes a copy of the last saved version, including its Task Trackers, under a new name. Copied tasks start with no Done history.": "Der Export speichert alle Bedingungen, Gruppen und Einstellungen in eine JSON-Datei. Zum Wiederherstellen legst du einen neuen Sensor mit demselben Namen an, öffnest seine Seite und importierst die Datei. „Sensor duplizieren“ kopiert die zuletzt gespeicherte Fassung samt Aufgaben unter einem neuen Namen. Kopierte Aufgaben beginnen ohne Verlauf.",
+    "⬇ Export Sensor": "⬇ Sensor exportieren",
+    "⬆ Import Sensor": "⬆ Sensor importieren",
+    "Make a copy of this sensor under a new name": "Kopie dieses Sensors unter einem neuen Namen anlegen",
+    "⧉ Duplicate Sensor": "⧉ Sensor duplizieren",
+    "Moving from Combined Notifications? Rename each Combined Notifications sensor (and its Fault Count sensor) so its entity ID ends in _old, click Export ALL for AGS in Combined Notifications, then choose that file here. AGS does not have a compatibility mode (BREAKING CHANGE): if you use it in Combined Notifications, turn it off and test first.": "Kommst du von Combined Notifications? Benenne jeden Sensor von dort (und seinen Sensor „Fault Count“) so um, dass die Entitäts-ID auf _old endet. Klicke in Combined Notifications auf „Export ALL for AGS“ und wähle die Datei hier aus. AGS hat keinen Kompatibilitätsmodus: Falls du ihn dort nutzt, schalte ihn aus und teste zuerst.",
+    "⬆ Import from Combined Notifications": "⬆ Aus Combined Notifications importieren",
+    "— Default (Lt Gray) —": "– Standard (hellgrau) –",
+    "Individual Conditions": "Einzelne Bedingungen",
+    "Collapse All": "Alle zuklappen",
+    "Expand All": "Alle aufklappen",
+    "Monitor a specific entity one at a time. Each condition watches a single device and alerts when it matches your defined value.": "Überwacht einzelne Entitäten. Jede Bedingung beobachtet ein Gerät und schlägt Alarm, wenn dein festgelegter Wert erreicht ist.",
+    "Add Individual Monitored Device / Entity": "Gerät oder Entität hinzufügen",
+    "No individual conditions yet. Add one below.": "Noch keine einzelnen Bedingungen. Füge unten eine hinzu.",
+    "Task update failed: {error}": "Aufgabe konnte nicht geändert werden: {error}",
+    "daily": "täglich",
+    "weekly": "wöchentlich",
+    "monthly": "monatlich",
+    "yearly": "jährlich",
+    "every {days}d": "alle {days} Tage",
+    "Unsaved": "Nicht gespeichert",
+    "today": "heute",
+    "Task Trackers": "Aufgaben",
+    "For things Home Assistant can't see you do: meds, workouts, the bank, birthdays. Each task gets a Done button and a days remaining sensor, created when you save. Press Done and the alert clears until the task comes due again. No helpers or YAML needed.": "Für Dinge, die Home Assistant nicht sehen kann: Medikamente, Sport, Bank, Geburtstage. Jede Aufgabe bekommt beim Speichern eine Taste „Erledigt“ und einen Sensor mit den verbleibenden Tagen. Mit „Erledigt“ verschwindet der Alarm, bis die Aufgabe wieder fällig ist. Helfer oder YAML brauchst du nicht.",
+    "Garage doors, windows, locks and other entities clear themselves. Use the Individual {icon} tab for those.": "Garagentore, Fenster, Schlösser und andere Entitäten melden sich selbst zurück. Nutze dafür den Reiter „Einzeln“ {icon}.",
+    "Add Task": "Aufgabe hinzufügen",
+    "No tasks yet.": "Noch keine Aufgaben.",
+    "New Task": "Neue Aufgabe",
+    "ALERTING": "ALARM",
+    "Save first": "Erst speichern",
+    "Due now: mark done and clear the alert": "Jetzt fällig: als erledigt markieren und Alarm löschen",
+    "Not due yet: this covers the next occurrence": "Noch nicht fällig: gilt für das nächste Mal",
+    "✓ Done": "✓ Erledigt",
+    "Done early": "Vorzeitig erledigt",
+    "Undo the last Done press": "Letztes „Erledigt“ zurücknehmen",
+    "Undo": "Zurück",
+    "Delete": "Löschen",
+    "Due {date} · last done {done}": "Fällig am {date} · zuletzt erledigt am {done}",
+    "Due {date} · never done": "Fällig am {date} · noch nie erledigt",
+    "Alert Label": "Text bei Alarm",
+    "— shown in the sensor when due": "– steht im Sensor, wenn fällig",
+    "e.g. Bailey Medication Due": "z. B. Medikament für Bailey fällig",
+    "Renaming a task renames its Done button and days remaining sensor on save. Their entity ids stay the same, so automations and dashboards keep working. Two tasks with the same label get a _2 suffix.": "Benennst du eine Aufgabe um, heißen beim Speichern auch ihre Taste und ihr Sensor anders. Die Entitäts-IDs bleiben, Automationen und Dashboards funktionieren also weiter. Zwei Aufgaben mit gleichem Text bekommen den Zusatz _2.",
+    "Repeat": "Wiederholung",
+    "Every how many days": "Alle wie viele Tage",
+    "Date (birthday, anniversary; the year doesn't matter)": "Datum (Geburtstag, Jahrestag, das Jahr ist egal)",
+    "Day of the month": "Tag im Monat",
+    "(optional, pick any date with that day)": "(freiwillig, wähle ein Datum mit diesem Tag)",
+    "First due date": "Zum ersten Mal fällig",
+    "(optional, used until the first Done)": "(freiwillig, gilt bis zum ersten „Erledigt“)",
+    "Set a date to pin the day of the month: the 15th stays the 15th, and a missed one stays overdue until you press Done. Leave it empty to count a month from the last Done, so a late Done pushes the next due date.": "Mit einem Datum steht der Tag im Monat fest: Der 15. bleibt der 15., und Versäumtes bleibt überfällig, bis du „Erledigt“ drückst. Ohne Datum zählt der Monat ab dem letzten „Erledigt“, eine Verspätung verschiebt also den nächsten Termin.",
+    "Alerts through the day itself, then rolls to next year.": "Meldet bis zum Ende des Tages, danach erst wieder im nächsten Jahr.",
+    "Lead days": "Vorlauf in Tagen",
+    "— start alerting this many days early": "– so viele Tage früher melden",
+    "Birthday tip: make two yearly tasks with the same date. \"Send Mom a Card\" with 7 lead days, and \"Call Mom\" with 0.": "Tipp für Geburtstage: Lege zwei jährliche Aufgaben mit demselben Datum an, „Karte an Mama schicken“ mit 7 Tagen Vorlauf und „Mama anrufen“ mit 0.",
+    "Alert time": "Uhrzeit",
+    "(optional)": "(freiwillig)",
+    "Time of day the task starts alerting. Leave blank for midnight.": "Uhrzeit, ab der die Aufgabe gemeldet wird. Leer heißt Mitternacht.",
+    "Type a keyword to bulk add every matching entity (e.g. lights, doors, battery). All entities with that keyword in their name are included automatically. New devices are picked up without any changes. Individual devices can be excluded from the list below.": "Gib ein Stichwort ein, um alle passenden Entitäten auf einmal aufzunehmen (z. B. Licht, Tür, Batterie). Alle Entitäten mit diesem Wort im Namen kommen automatisch dazu, auch neue Geräte. Einzelne Geräte kannst du in der Liste unten ausschließen.",
+    "No smart groups yet. Add one below.": "Noch keine smarten Gruppen. Füge unten eine hinzu.",
+    "Add Smart Group — bulk add devices by keyword": "Smarte Gruppe hinzufügen – Geräte per Stichwort aufnehmen",
+    "New Condition": "Neue Bedingung",
+    "Not configured yet": "Noch nicht eingerichtet",
+    "AND ({count})": "UND ({count})",
+    "Entity": "Entität",
+    "Current state:": "Aktueller Zustand:",
+    "Attribute": "Attribut",
+    "Leave empty to use main state": "Leer lassen für den Hauptzustand",
+    "e.g. battery_level — only needed if the value you want is stored in an attribute": "z. B. battery_level – nur nötig, wenn der Wert in einem Attribut steht",
+    "Alert when": "Alarm, wenn",
+    "Alert value": "Alarmwert",
+    "ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value. Common values: on · off · open · closed · locked · unlocked · home · away": "ⓘ Muss genau übereinstimmen, auch Groß- und Kleinschreibung. Den genauen Wert findest du unter Entwicklerwerkzeuge → Zustände. Häufige Werte: on · off · open · closed · locked · unlocked · home · away",
+    "Condition Label": "Text der Bedingung",
+    "— shown in sensor state when triggered": "– steht bei Alarm im Zustand des Sensors",
+    "Use Jinja2 template for label": "Jinja2-Template für den Text verwenden",
+    "Dynamically include live sensor values in the alert — e.g. Lightning detected — 5 miles away": "Zeigt aktuelle Sensorwerte in der Meldung, z. B. „Blitz erkannt, 8 km entfernt“",
+    "Jinja2 Template": "Jinja2-Template",
+    "e.g. multi-line:\n{% set d = states('sensor.lightning_distance') %}\nLightning {{ d }} miles away": "z. B. mehrzeilig:\n{% set d = states('sensor.lightning_distance') %}\nBlitz {{ d }} km entfernt",
+    "Use {{ states('sensor.entity_id') }} to insert live values. Full Jinja2 supported — multiple lines allowed. Example: Lightning {{ states('sensor.lightning_distance') }} miles away": "Mit {{ states('sensor.entity_id') }} fügst du aktuelle Werte ein. Jinja2 geht vollständig, auch über mehrere Zeilen. Beispiel: Blitz {{ states('sensor.lightning_distance') }} km entfernt",
+    "Fallback Label": "Ersatztext",
+    "— shown if template fails": "– falls das Template nicht klappt",
+    "e.g. Lightning Detected": "z. B. Blitz erkannt",
+    "Displayed if the template renders an error or a sensor is unavailable.": "Erscheint, wenn das Template einen Fehler liefert oder ein Sensor nicht verfügbar ist.",
+    "{count} / {total} found": "{count} / {total} gefunden",
+    "Smart Group — {keyword}": "Smarte Gruppe – {keyword}",
+    "Entity keyword": "Stichwort",
+    "e.g. battery, door, light": "z. B. batterie, tür, licht",
+    "Type any word in the entity ID or device name": "Wort aus Entitäts-ID oder Gerätename eingeben",
+    "{count} / {total} keyword search": "{count} / {total} nach Stichwort",
+    "Custom Group Name": "Eigener Gruppenname",
+    "e.g. Doors Open": "z. B. Türen offen",
+    "Show only:": "Nur anzeigen:",
+    "⚠ All entities in this group must share the same alert value (e.g. on/off, open/closed). Entities with different values must be in separate groups.": "⚠ Alle Entitäten dieser Gruppe müssen denselben Alarmwert haben (z. B. on/off, open/closed). Entitäten mit anderen Werten gehören in eigene Gruppen.",
+    "⏸ Group is paused — entities are not being monitored": "⏸ Gruppe pausiert, ihre Entitäten werden nicht überwacht",
+    "Matching entities in your system": "Passende Entitäten in deinem System",
+    "{count} / {total} included": "{count} / {total} aufgenommen",
+    "Include All": "Alle aufnehmen",
+    "Exclude All": "Alle ausschließen",
+    "Custom alert label (optional)": "Eigener Text bei Alarm (freiwillig)",
+    "ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value.": "ⓘ Muss genau übereinstimmen, auch Groß- und Kleinschreibung. Den genauen Wert findest du unter Entwicklerwerkzeuge → Zustände.",
+    "Paused": "Pausiert",
+    "Alerting": "Alarm",
+    "No monitored entities yet. Add conditions in the Individual {individual} or Groups {groups} tabs.": "Noch nichts überwacht. Füge Bedingungen unter „Einzeln“ {individual} oder „Gruppen“ {groups} hinzu.",
+    "State": "Zustand",
+    "Condition": "Bedingung",
+    "Task": "Aufgabe",
+    "AND Conditions": "UND-Bedingungen",
+    "AND Condition": "UND-Bedingung",
+    "ⓘ Must match exactly — capitalization matters.": "ⓘ Muss genau übereinstimmen, auch Groß- und Kleinschreibung.",
+    "Remove AND Condition": "UND-Bedingung entfernen",
+    "+ Add AND Condition": "+ UND-Bedingung hinzufügen",
+    "{count} day late": "{count} Tag überfällig",
+    "{count} days late": "{count} Tage überfällig",
+    "in {count} day": "morgen",
+    "in {count} days": "in {count} Tagen",
+    "in {count} month": "in {count} Monat",
+    "in {count} months": "in {count} Monaten",
+    "in {count} year": "in {count} Jahr",
+    "in {count} years": "in {count} Jahren",
+    "Use YOUR Current Theme Color": "Farbe deines Designs verwenden",
+    "Red": "Rot",
+    "Green": "Grün",
+    "Bright Green": "Hellgrün",
+    "Blue": "Blau",
+    "Yellow": "Gelb",
+    "Purple": "Lila",
+    "Gray": "Grau",
+    "White": "Weiß",
+    "Black": "Schwarz",
+    "Teal": "Petrol",
+    "Transparent Background": "Durchsichtiger Hintergrund",
+    "equals": "gleich",
+    "not equal to": "ungleich",
+    "greater than": "größer als",
+    "less than": "kleiner als",
+    "Sensors": "Sensoren",
+    "Lights": "Leuchten",
+    "Switches": "Schalter",
+    "Locks": "Schlösser",
+    "Covers": "Abdeckungen",
+    "Climate": "Klima",
+    "Presence": "Anwesenheit",
+    "Media": "Medien",
+    "Cameras": "Kameras",
+    "Alarms": "Alarmanlagen",
+    "Other": "Sonstige",
+    "Binary Sensors": "Binärsensoren",
+    "People": "Personen",
+    "Device Trackers": "Geräte-Tracker",
+    "Media Players": "Mediaplayer",
+    "Automations": "Automationen",
+    "Scripts": "Skripte",
+    "Scenes": "Szenen",
+    "Input Booleans": "Helfer: Schalter",
+    "Input Selects": "Helfer: Auswahl",
+    "Input Numbers": "Helfer: Zahl",
+    "Numbers": "Zahlen",
+    "Selects": "Auswahlen",
+    "Buttons": "Tasten",
+    "Daily": "Täglich",
+    "Weekly": "Wöchentlich",
+    "Every X days": "Alle X Tage",
+    "Monthly": "Monatlich",
+    "Yearly": "Jährlich",
+    "Group": "Gruppe",
+  },
+};
+
+// "de-CH" uses "de" when there is no block of its own
+function translate(hass, text) {
+  const language = hass?.locale?.language || "en";
+  return TRANSLATIONS[language]?.[text] ?? TRANSLATIONS[language.split("-")[0]]?.[text] ?? text;
+}
+
+// ---------------------------------------------------------------------------
 // Main panel element
 // ---------------------------------------------------------------------------
 class AdvancedGroupSensorPanel extends LitElement {
@@ -1074,6 +1337,18 @@ class AdvancedGroupSensorPanel extends LitElement {
   get _isExistingSensor() {
   const entityId = `sensor.${this._config?.name || ""}`;
   return !!this._hass?.states?.[entityId];
+  }
+
+  // Text in the user's language. Values fill {name} placeholders.
+  _t(text, values = {}) {
+    return translate(this._hass, text).replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+  }
+
+  // The same for values that are html templates, e.g. an icon inside a sentence
+  _tParts(text, values) {
+    return translate(this._hass, text)
+      .split(/\{(\w+)\}/)
+      .map((part, i) => (i % 2 ? values[part] : part));
   }
 
   set hass(hass) {
@@ -1177,7 +1452,7 @@ class AdvancedGroupSensorPanel extends LitElement {
 
     } catch (e) {
       console.log("AGS Panel: error:", e);
-      this._error = `Failed to load config: ${e.message}`;
+      this._error = this._t("Failed to load config: {error}", { error: e.message });
     }
     this.requestUpdate();
   }
@@ -1253,7 +1528,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       this._originalName = this._config.name || "";
       this._saved = true;
     } catch (e) {
-      this._error = `Failed to save: ${e.message}`;
+      this._error = this._t("Failed to save: {error}", { error: e.message });
     }
     this._saving = false;
     this.requestUpdate();
@@ -1416,7 +1691,7 @@ class AdvancedGroupSensorPanel extends LitElement {
           <input
             type="text"
             class="entity-picker-input"
-            placeholder="Search entities..."
+            placeholder="${this._t("Search entities...")}"
             .value="${isSearching ? searchVal : displayName}"
             @focus="${() => {
               this._entitySearch = { ...this._entitySearch, [pickerId]: currentEntityId || "" };
@@ -1448,7 +1723,7 @@ class AdvancedGroupSensorPanel extends LitElement {
         ${isSearching && searchVal?.length > 0 ? html`
           <div class="entity-picker-dropdown">
             ${filtered.length === 0 ? html`
-              <div class="entity-picker-empty">No entities found</div>
+              <div class="entity-picker-empty">${this._t("No entities found")}</div>
             ` : filtered.map(([id, s]) => {
               const fn = s.friendly_name || id;
               const domain = id.split(".")[0];
@@ -1481,7 +1756,7 @@ class AdvancedGroupSensorPanel extends LitElement {
     return html`
       <select class="op-select" @change="${e => onChange(e.target.value)}">
         ${OPERATORS.map(op => html`
-          <option value="${op}" ?selected="${op === (currentOperator || "equals")}">${op}</option>
+          <option value="${op}" ?selected="${op === (currentOperator || "equals")}">${this._t(op)}</option>
         `)}
       </select>
     `;
@@ -1639,7 +1914,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       if (!("entity_filter" in cond)) continue;
       const excluded = new Set(cond.entity_filter_exclude || []);
       const matched = this._matchedEntities(cond);
-      const groupLabel = cond.entity_filter_name || (cond.entity_filter ? `Smart Group: ${cond.entity_filter}` : "Smart Group");
+      const groupLabel = cond.entity_filter_name || (cond.entity_filter ? this._t("Smart Group: {keyword}", { keyword: cond.entity_filter }) : this._t("Smart Group"));
       for (const [entityId, s] of matched) {
         if (excluded.has(entityId)) continue;
         const state = this._currentState(entityId);
@@ -1694,7 +1969,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       "input_number": "Input Numbers", "camera": "Cameras", "update": "Updates",
       "number": "Numbers", "select": "Selects", "button": "Buttons",
     };
-    return map[domain] || domain;
+    return map[domain] ? this._t(map[domain]) : domain;
   }
 
   _formatCondition(operator, triggerValue) {
@@ -1769,7 +2044,7 @@ class AdvancedGroupSensorPanel extends LitElement {
           <div class="dialog">
             ${this._error
               ? html`<div style="padding:40px;color:#fc8181;font-family:'DM Sans',sans-serif">${this._error}</div>`
-              : html`<div class="loading" style="min-height:100vh;">Loading configuration...</div>`}
+              : html`<div class="loading" style="min-height:100vh;">${this._t("Loading configuration...")}</div>`}
           </div>
         </div>
       `;
@@ -1779,7 +2054,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       <div class="panel-root">
         <div class="dialog">
           <div class="dialog-header">
-            <span class="dialog-title">⚙ ADVANCED GROUP SENSOR — CONFIGURATION</span>
+            <span class="dialog-title">${this._t("⚙ ADVANCED GROUP SENSOR — CONFIGURATION")}</span>
             <div class="header-right">
               <span class="sensor-name">sensor.${this._config.name || ""}</span>
               ${this._renderHeaderStatus()}
@@ -1789,39 +2064,39 @@ class AdvancedGroupSensorPanel extends LitElement {
           <div class="tabs">
             <button class="tab tab-general ${this._activeTab === "general" ? "active" : ""}"
               @click="${() => { this._activeTab = "general"; this.requestUpdate(); }}">
-              General
+              ${this._t("General")}
             </button>
-            <button class="tab ${this._activeTab === "individual" ? "active" : ""}" title="Individual" aria-label="Individual"
+            <button class="tab ${this._activeTab === "individual" ? "active" : ""}" title="${this._t("Individual")}" aria-label="${this._t("Individual")}"
               @click="${() => { this._activeTab = "individual"; this.requestUpdate(); }}">
               <ha-icon class="tab-icon" icon="mdi:radiobox-marked"></ha-icon>
-              <span class="badge blue" title="${this._individualCount} Active">${this._individualCount}</span>
-              ${this._individualPausedCount > 0 ? html`<span class="badge orange" title="${this._individualPausedCount} Paused">${this._individualPausedCount}</span>` : ""}
+              <span class="badge blue" title="${this._t("{count} Active", { count: this._individualCount })}">${this._individualCount}</span>
+              ${this._individualPausedCount > 0 ? html`<span class="badge orange" title="${this._t("{count} Paused", { count: this._individualPausedCount })}">${this._individualPausedCount}</span>` : ""}
             </button>
-            <button class="tab ${this._activeTab === "smartgroups" ? "active" : ""}" title="Groups" aria-label="Groups"
+            <button class="tab ${this._activeTab === "smartgroups" ? "active" : ""}" title="${this._t("Groups")}" aria-label="${this._t("Groups")}"
               @click="${() => { this._activeTab = "smartgroups"; this.requestUpdate(); }}">
               <ha-icon class="tab-icon" icon="mdi:google-circles-communities"></ha-icon>
-              <span class="badge blue" title="${this._smartGroupCount} Groups">${this._smartGroupCount}</span>
-              <span class="badge teal" title="${this._smartGroupEntityCount} Entities">${this._smartGroupEntityCount}</span>
-              ${this._smartGroupPausedCount > 0 ? html`<span class="badge orange" title="${this._smartGroupPausedCount} Paused">${this._smartGroupPausedCount}</span>` : ""}
+              <span class="badge blue" title="${this._t("{count} Groups", { count: this._smartGroupCount })}">${this._smartGroupCount}</span>
+              <span class="badge teal" title="${this._t("{count} Entities", { count: this._smartGroupEntityCount })}">${this._smartGroupEntityCount}</span>
+              ${this._smartGroupPausedCount > 0 ? html`<span class="badge orange" title="${this._t("{count} Paused", { count: this._smartGroupPausedCount })}">${this._smartGroupPausedCount}</span>` : ""}
             </button>
-            <button class="tab ${this._activeTab === "tasks" ? "active" : ""}" title="Tasks" aria-label="Tasks"
+            <button class="tab ${this._activeTab === "tasks" ? "active" : ""}" title="${this._t("Tasks")}" aria-label="${this._t("Tasks")}"
               @click="${() => { this._activeTab = "tasks"; this.requestUpdate(); }}">
               <ha-icon class="tab-icon" icon="mdi:calendar-check"></ha-icon>
-              <span class="badge blue" title="${this._taskCount} Tasks">${this._taskCount}</span>
-              ${this._taskAlertCount > 0 ? html`<span class="badge yellow" title="${this._taskAlertCount} Alerting">${this._taskAlertCount}</span>` : ""}
+              <span class="badge blue" title="${this._t("{count} Tasks", { count: this._taskCount })}">${this._taskCount}</span>
+              ${this._taskAlertCount > 0 ? html`<span class="badge yellow" title="${this._t("{count} Alerting", { count: this._taskAlertCount })}">${this._taskAlertCount}</span>` : ""}
             </button>
             <button class="tab ${this._activeTab === "overview" ? "active" : ""}"
               @click="${() => { this._activeTab = "overview"; this.requestUpdate(); }}">
-              Overview
-              <span class="badge blue" title="${this._overviewEntityCount} Monitored">${this._overviewEntityCount}</span>
+              ${this._t("Overview")}
+              <span class="badge blue" title="${this._t("{count} Monitored", { count: this._overviewEntityCount })}">${this._overviewEntityCount}</span>
             </button>
           </div>
 
           <div class="badge-legend">
-            <span><span class="legend-dot blue"></span> conditions</span>
-            <span><span class="legend-dot teal"></span> entities</span>
-            <span><span class="legend-dot orange"></span> paused</span>
-            <span><span class="legend-dot yellow"></span> alert</span>
+            <span><span class="legend-dot blue"></span> ${this._t("conditions")}</span>
+            <span><span class="legend-dot teal"></span> ${this._t("entities")}</span>
+            <span><span class="legend-dot orange"></span> ${this._t("paused")}</span>
+            <span><span class="legend-dot yellow"></span> ${this._t("alert")}</span>
           </div>
 
           <div class="panel-body">
@@ -1835,12 +2110,12 @@ class AdvancedGroupSensorPanel extends LitElement {
           <div class="dialog-footer">
             <span class="version-stamp">pja v1.1.14</span>
             ${this._error ? html`<span class="error-msg">${this._error}</span>` : ""}
-            ${this._saved ? html`<span class="saved-msg">✓ Saved</span>` : ""}
+            ${this._saved ? html`<span class="saved-msg">${this._t("✓ Saved")}</span>` : ""}
             <div class="footer-buttons">
-              <button class="btn-cancel" @click="${() => this._closePanel()}">Cancel</button>
-              ${this._saved ? html`<button class="btn-close" @click="${() => this._closePanel()}">Close Window</button>` : ""}
+              <button class="btn-cancel" @click="${() => this._closePanel()}">${this._t("Cancel")}</button>
+              ${this._saved ? html`<button class="btn-close" @click="${() => this._closePanel()}">${this._t("Close Window")}</button>` : ""}
               <button class="btn-save" @click="${this._saveConfig}" ?disabled="${this._saving}">
-                ${this._saving ? "Saving..." : "Save Changes"}
+                ${this._saving ? this._t("Saving...") : this._t("Save Changes")}
               </button>
             </div>
           </div>
@@ -1859,7 +2134,7 @@ class AdvancedGroupSensorPanel extends LitElement {
     a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
-    this._backupMsg = `✓ Exported ${filename}`;
+    this._backupMsg = this._t("✓ Exported {file}", { file: filename });
     this.requestUpdate();
     setTimeout(() => { this._backupMsg = ""; this.requestUpdate(); }, 4000);
   }
@@ -1875,24 +2150,24 @@ class AdvancedGroupSensorPanel extends LitElement {
     try {
       const text = await file.text();
       const data = JSON.parse(text);
-      if (!confirm(`This will replace ALL current settings and conditions with the backup from "${file.name}". Are you sure?`)) {
+      if (!confirm(this._t("This will replace ALL current settings and conditions with the backup from \"{file}\". Are you sure?", { file: file.name }))) {
         e.target.value = "";
         return;
       }
       this._config = { ...data };
       await this._saveConfig();
-      this._backupMsg = `✓ Restored from ${file.name}`;
+      this._backupMsg = this._t("✓ Restored from {file}", { file: file.name });
       this.requestUpdate();
       setTimeout(() => { this._backupMsg = ""; this.requestUpdate(); }, 4000);
     } catch (err) {
-      this._backupMsg = `✗ Failed to read backup: ${err.message}`;
+      this._backupMsg = this._t("✗ Failed to read backup: {error}", { error: err.message });
       this.requestUpdate();
     }
     e.target.value = "";
   }
 
   async _duplicateSensor() {
-    const typed = window.prompt("Name for the new sensor? (A copy of the last saved version of this sensor is created.)");
+    const typed = window.prompt(this._t("Name for the new sensor? (A copy of the last saved version of this sensor is created.)"));
     if (typed === null || !typed.trim()) return;
     try {
       const res = await this.hass.callWS({
@@ -1900,9 +2175,9 @@ class AdvancedGroupSensorPanel extends LitElement {
         entry_id: this._entryId,
         new_name: typed.trim(),
       });
-      this._backupMsg = `✓ Created sensor.${res.name}. Open it from Settings → Devices & Services → Advanced Group Sensor.`;
+      this._backupMsg = this._t("✓ Created {sensor}. Open it from Settings → Devices & Services → Advanced Group Sensor.", { sensor: `sensor.${res.name}` });
     } catch (err) {
-      this._backupMsg = `✗ Could not duplicate: ${err.message}`;
+      this._backupMsg = this._t("✗ Could not duplicate: {error}", { error: err.message });
     }
     this.requestUpdate();
     setTimeout(() => { this._backupMsg = ""; this.requestUpdate(); }, 8000);
@@ -1949,7 +2224,7 @@ class AdvancedGroupSensorPanel extends LitElement {
   async _cnImportSelected() {
     const names = Object.keys(this._importSel).filter(n => this._importSel[n]);
     if (!names.length) {
-      this._importMsg = "✗ Select at least one sensor.";
+      this._importMsg = this._t("✗ Select at least one sensor.");
       this.requestUpdate();
       return;
     }
@@ -1960,14 +2235,16 @@ class AdvancedGroupSensorPanel extends LitElement {
         names,
       });
       const skipped = res.skipped.map(x => `${x.name}: ${x.reason}`).join("; ");
-      this._importMsg = `✓ Created ${res.created.length} sensor(s): ${res.created.join(", ") || "none"}.` +
-        (skipped ? ` Skipped: ${skipped}.` : "") +
-        (res.created.length ? " You can delete this import sensor now." : "");
+      this._importMsg = [
+        this._t("✓ Created {count} sensor(s): {names}.", { count: res.created.length, names: res.created.join(", ") || this._t("none") }),
+        skipped ? this._t("Skipped: {sensors}.", { sensors: skipped }) : "",
+        res.created.length ? this._t("You can delete this import sensor now.") : "",
+      ].filter(Boolean).join(" ");
       this._importRows = null;
       this._importSel = {};
       this._importText = "";
     } catch (err) {
-      this._importMsg = `✗ Import failed: ${err.message}`;
+      this._importMsg = this._t("✗ Import failed: {error}", { error: err.message });
     }
     this.requestUpdate();
   }
@@ -1978,20 +2255,20 @@ class AdvancedGroupSensorPanel extends LitElement {
     const count = Object.values(this._importSel).filter(Boolean).length;
     return html`
       <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
-        <div class="hint"><em>Each sensor keeps its original name. Nothing in Combined Notifications is changed.</em></div>
+        <div class="hint"><em>${this._t("Each sensor keeps its original name. Nothing in Combined Notifications is changed.")}</em></div>
         ${rows.map(r => html`
           <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.9rem;color:${r.ready ? "#e2e8f0" : "#64748b"};">
             <input type="checkbox" ?disabled="${!r.ready}" .checked="${!!this._importSel[r.name]}"
               @change="${e => this._cnToggle(r.name, e.target.checked)}">
             <span>
-              ${r.label} (sensor.${r.name}, ${r.conditions} conditions)
-              ${r.compat ? html`<br><span style="color:#f6ad55">⚠ Compatibility mode was ON in Combined Notifications. AGS has no compatibility mode.</span>` : ""}
-              ${!r.ready ? html`<br><span style="color:#fc8181">Can't import yet: ${r.reason}</span>` : ""}
+              ${r.label} (sensor.${r.name}, ${this._t("{count} conditions", { count: r.conditions })})
+              ${r.compat ? html`<br><span style="color:#f6ad55">${this._t("⚠ Compatibility mode was ON in Combined Notifications. AGS has no compatibility mode.")}</span>` : ""}
+              ${!r.ready ? html`<br><span style="color:#fc8181">${this._t("Can't import yet: {reason}", { reason: r.reason })}</span>` : ""}
             </span>
           </label>`)}
         <div class="backup-row">
-          <button class="backup-btn import-btn" @click="${this._cnImportSelected}">⬆ Import ${count} selected</button>
-          <button class="backup-btn export-btn" @click="${this._cnCancel}">Cancel</button>
+          <button class="backup-btn import-btn" @click="${this._cnImportSelected}">${this._t("⬆ Import {count} selected", { count })}</button>
+          <button class="backup-btn export-btn" @click="${this._cnCancel}">${this._t("Cancel")}</button>
         </div>
       </div>`;
   }
@@ -2014,66 +2291,70 @@ class AdvancedGroupSensorPanel extends LitElement {
     const c = this._config;
     return html`
       <div class="group-card">
-        <div class="group-header">Sensor Identity</div>
+        <div class="group-header">${this._t("Sensor Identity")}</div>
         <div class="group-body">
           <div class="field">
-            <label>Your Sensor Name <span class="required">*</span></label>
+            <label>${this._t("Your Sensor Name")} <span class="required">*</span></label>
             <div style="display:flex;gap:8px;align-items:center">
               <input type="text" .value="${c.name || ""}"
                 ?disabled="${this._isExistingSensor && !this._renaming}"
                 style="${this._isExistingSensor && !this._renaming ? 'opacity:0.5;cursor:not-allowed;flex:1' : 'flex:1'}"
-                placeholder="e.g. advanced_group_sensor_1"
+                placeholder="${this._t("e.g. advanced_group_sensor_1")}"
                 @input="${e => {
                   const clean = this._sanitizeName(e.target.value);
                   e.target.value = clean;
                   this._set("name", clean);
                 }}">
               ${this._isExistingSensor && !this._renaming ? html`
-                <button class="backup-btn export-btn" style="white-space:nowrap;color:#ffffff;font-weight:700;" @click="${() => { this._showRenameWarning = true; this.requestUpdate(); }}">✎ Rename</button>
+                <button class="backup-btn export-btn" style="white-space:nowrap;color:#ffffff;font-weight:700;" @click="${() => { this._showRenameWarning = true; this.requestUpdate(); }}">${this._t("✎ Rename")}</button>
               ` : ""}
             </div>
-            <div class="hint"><em>Your sensor will be created as: <span class="mono accent">${"sensor." + this._sanitizeName(c.name || "")}</span></em></div>
-            <div class="hint"><em>Lowercase letters, numbers and underscores only. Spaces become underscores and capitals become lowercase.</em></div>
+            <div class="hint"><em>${this._t("Your sensor will be created as:")} <span class="mono accent">${"sensor." + this._sanitizeName(c.name || "")}</span></em></div>
+            <div class="hint"><em>${this._t("Lowercase letters, numbers and underscores only. Spaces become underscores and capitals become lowercase.")}</em></div>
           </div>
 
           ${this._showRenameWarning ? html`
             <div style="background:rgba(246,173,85,0.08);border:1px solid rgba(246,173,85,0.4);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;">
-              <div style="font-size:0.95rem;font-weight:700;color:#f6ad55">⚠ Rename this sensor?</div>
+              <div style="font-size:0.95rem;font-weight:700;color:#f6ad55">${this._t("⚠ Rename this sensor?")}</div>
               <div style="font-size:0.85rem;color:#94a3b8;line-height:1.6">
-                Renaming will change the entity ID from <span class="mono" style="color:#e2e8f0">sensor.${this._originalName}</span> to a new name. Before renaming, update any references in:
+                ${this._tParts("Renaming will change the entity ID from {entity} to a new name. Before renaming, update any references in:", {
+                  entity: html`<span class="mono" style="color:#e2e8f0">sensor.${this._originalName}</span>`,
+                })}
                 <ul style="margin:8px 0 8px 16px;padding:0;line-height:1.8">
-                  <li>Dashboard cards</li>
-                  <li>Automations &amp; scripts</li>
+                  <li>${this._t("Dashboard cards")}</li>
+                  <li>${this._t("Automations & scripts")}</li>
                 </ul>
-                After saving, go to <strong style="color:#e2e8f0">Settings → Devices &amp; Services → Advanced Group Sensor</strong>, find this device, click the pencil icon, and update the entity ID to match. Then reload the integration from the same page using the three-dot menu → Reload.
+                ${this._tParts("After saving, go to {page}, find this device, click the pencil icon, and update the entity ID to match. Then reload the integration from the same page using the three-dot menu → Reload.", {
+                  page: html`<strong style="color:#e2e8f0">${this._t("Settings → Devices & Services → Advanced Group Sensor")}</strong>`,
+                })}
               </div>
               <div style="display:flex;gap:8px;justify-content:flex-end">
-                <button class="btn-cancel" @click="${() => { this._showRenameWarning = false; this.requestUpdate(); }}">Cancel</button>
-                <button class="backup-btn" style="background:rgba(246,173,85,0.2);border:1px solid rgba(246,173,85,0.5);color:#f6ad55" @click="${() => { this._showRenameWarning = false; this._renaming = true; this.requestUpdate(); }}">I understand, rename it</button>
+                <button class="btn-cancel" @click="${() => { this._showRenameWarning = false; this.requestUpdate(); }}">${this._t("Cancel")}</button>
+                <button class="backup-btn" style="background:rgba(246,173,85,0.2);border:1px solid rgba(246,173,85,0.5);color:#f6ad55" @click="${() => { this._showRenameWarning = false; this._renaming = true; this.requestUpdate(); }}">${this._t("I understand, rename it")}</button>
               </div>
             </div>
           ` : ""}
           <div class="field">
-            <label>Friendly Display Name</label>
+            <label>${this._t("Friendly Display Name")}</label>
             <input type="text" .value="${c.friendly_sensor_name || ""}"
-              placeholder="e.g. Home Security"
+              placeholder="${this._t("e.g. Home Security")}"
               @input="${e => this._set("friendly_sensor_name", e.target.value)}">
           </div>
         </div>
       </div>
 
       <div class="group-card">
-        <div class="group-header">All Clear State</div>
+        <div class="group-header">${this._t("All Clear State")}</div>
         <div class="group-body">
           <div class="field">
-            <label>All Clear Text</label>
+            <label>${this._t("All Clear Text")}</label>
             <input type="text" .value="${c.text_all_clear || "ALL CLEAR"}"
               @input="${e => this._set("text_all_clear", e.target.value)}">
-            ${this._options.use_attributes ? html`<div class="hint" style="color:#63b3ed;margin-top:4px;">In Attribute Mode the sensor state is on/off. These values (text, colors, and icons) are still available as attributes so you can use them in cards when the fault count is 0.</div>` : ''}
+            ${this._options.use_attributes ? html`<div class="hint" style="color:#63b3ed;margin-top:4px;">${this._t("In Attribute Mode the sensor state is on/off. These values (text, colors, and icons) are still available as attributes so you can use them in cards when the fault count is 0.")}</div>` : ''}
           </div>
           <div class="icon-row">
             <div class="icon-field">
-              <label>All Clear Icon</label>
+              <label>${this._t("All Clear Icon")}</label>
               ${customElements.get("ha-icon-picker") ? html`
                 <ha-icon-picker
                   .value="${c.icon_all_clear || "mdi:hand-okay"}"
@@ -2083,11 +2364,11 @@ class AdvancedGroupSensorPanel extends LitElement {
                 <input type="text" .value="${c.icon_all_clear || "mdi:hand-okay"}"
                   placeholder="mdi:hand-okay"
                   @input="${e => this._set("icon_all_clear", e.target.value)}">
-                <div class="hint">mdi:hand-okay, mdi:shield-check, etc.</div>
+                <div class="hint">${this._t("mdi:hand-okay, mdi:shield-check, etc.")}</div>
               `}
             </div>
             <div class="icon-field">
-              <label>Alert Icon</label>
+              <label>${this._t("Alert Icon")}</label>
               ${customElements.get("ha-icon-picker") ? html`
                 <ha-icon-picker
                   .value="${c.icon_alert || "mdi:alert-circle"}"
@@ -2097,7 +2378,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                 <input type="text" .value="${c.icon_alert || "mdi:alert-circle"}"
                   placeholder="mdi:alert-circle"
                   @input="${e => this._set("icon_alert", e.target.value)}">
-                <div class="hint">mdi:alert, mdi:exclamation-thick, etc.</div>
+                <div class="hint">${this._t("mdi:alert, mdi:exclamation-thick, etc.")}</div>
               `}
             </div>
           </div>
@@ -2105,53 +2386,53 @@ class AdvancedGroupSensorPanel extends LitElement {
       </div>
 
       <div class="group-card">
-        <div class="group-header">Colors</div>
+        <div class="group-header">${this._t("Colors")}</div>
         <div class="group-body">
           <div class="color-row">
-            ${this._colorSelect("All Clear Background", "background_color_all_clear", c.background_color_all_clear)}
-            ${this._colorSelect("Alert Background", "background_color_alert", c.background_color_alert)}
+            ${this._colorSelect(this._t("All Clear Background"), "background_color_all_clear", c.background_color_all_clear)}
+            ${this._colorSelect(this._t("Alert Background"), "background_color_alert", c.background_color_alert)}
           </div>
           <div class="color-row">
-            ${this._colorSelect("All Clear Text Color", "text_color_all_clear", c.text_color_all_clear, true)}
-            ${this._colorSelect("Alert Text Color", "text_color_alert", c.text_color_alert, true)}
+            ${this._colorSelect(this._t("All Clear Text Color"), "text_color_all_clear", c.text_color_all_clear, true)}
+            ${this._colorSelect(this._t("Alert Text Color"), "text_color_alert", c.text_color_alert, true)}
           </div>
           <div class="color-row">
-            ${this._colorSelect("All Clear Icon Color", "icon_color_all_clear", c.icon_color_all_clear, true)}
-            ${this._colorSelect("Alert Icon Color", "icon_color_alert", c.icon_color_alert, true)}
+            ${this._colorSelect(this._t("All Clear Icon Color"), "icon_color_all_clear", c.icon_color_all_clear, true)}
+            ${this._colorSelect(this._t("Alert Icon Color"), "icon_color_alert", c.icon_color_alert, true)}
           </div>
         </div>
       </div>
 
       <div class="group-card">
-        <div class="group-header">Display Options</div>
+        <div class="group-header">${this._t("Display Options")}</div>
         <div class="group-body">
-          ${this._toggle("Hide title in all-clear state", "Shows only the icon when everything is OK", "hide_title", c.hide_title)}
-          ${this._toggle("Hide title in alert state", "Shows only the icon and condition list when alerting", "hide_title_alert", c.hide_title_alert)}
+          ${this._toggle(this._t("Hide title in all-clear state"), this._t("Shows only the icon when everything is OK"), "hide_title", c.hide_title)}
+          ${this._toggle(this._t("Hide title in alert state"), this._t("Shows only the icon and condition list when alerting"), "hide_title_alert", c.hide_title_alert)}
         </div>
       </div>
 
       <div class="group-card">
-        <div class="group-header">Backup & Restore</div>
+        <div class="group-header">${this._t("Backup & Restore")}</div>
         <div class="group-body">
           <div style="background:#0d0f18;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
-            <div class="hint"><em>Export saves all conditions, groups, and settings to a JSON file. To restore, create a new sensor with the same name, open its panel, and import the backup file. Duplicate Sensor makes a copy of the last saved version, including its Task Trackers, under a new name. Copied tasks start with no Done history.</em></div>
+            <div class="hint"><em>${this._t("Export saves all conditions, groups, and settings to a JSON file. To restore, create a new sensor with the same name, open its panel, and import the backup file. Duplicate Sensor makes a copy of the last saved version, including its Task Trackers, under a new name. Copied tasks start with no Done history.")}</em></div>
             <div class="backup-row">
-              <button class="backup-btn export-btn" @click="${this._exportBackup}">⬇ Export Sensor</button>
-              <button class="backup-btn import-btn" @click="${this._triggerImport}">⬆ Import Sensor</button>
+              <button class="backup-btn export-btn" @click="${this._exportBackup}">${this._t("⬇ Export Sensor")}</button>
+              <button class="backup-btn import-btn" @click="${this._triggerImport}">${this._t("⬆ Import Sensor")}</button>
               <button class="backup-btn export-btn"
                 ?disabled="${!this._isExistingSensor || !(this._config.conditions || []).length}"
                 style="${!this._isExistingSensor || !(this._config.conditions || []).length ? 'opacity:0.45;cursor:not-allowed' : ''}"
-                title="Make a copy of this sensor under a new name"
-                @click="${this._duplicateSensor}">⧉ Duplicate Sensor</button>
+                title="${this._t("Make a copy of this sensor under a new name")}"
+                @click="${this._duplicateSensor}">${this._t("⧉ Duplicate Sensor")}</button>
               <input type="file" id="backup-file-input" accept=".json" style="display:none"
                 @change="${this._importBackup}">
             </div>
             ${this._backupMsg ? html`<div class="backup-msg">${this._backupMsg}</div>` : ""}
           </div>
           <div style="background:#0d0f18;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-            <div class="hint"><em>Moving from Combined Notifications? Rename each Combined Notifications sensor (and its Fault Count sensor) so its entity ID ends in _old, click Export ALL for AGS in Combined Notifications, then choose that file here. AGS does not have a compatibility mode (BREAKING CHANGE): if you use it in Combined Notifications, turn it off and test first.</em></div>
+            <div class="hint"><em>${this._t("Moving from Combined Notifications? Rename each Combined Notifications sensor (and its Fault Count sensor) so its entity ID ends in _old, click Export ALL for AGS in Combined Notifications, then choose that file here. AGS does not have a compatibility mode (BREAKING CHANGE): if you use it in Combined Notifications, turn it off and test first.")}</em></div>
             <div class="backup-row">
-              <button class="backup-btn import-btn" @click="${this._triggerCnImport}">⬆ Import from Combined Notifications</button>
+              <button class="backup-btn import-btn" @click="${this._triggerCnImport}">${this._t("⬆ Import from Combined Notifications")}</button>
               <input type="file" id="cn-file-input" accept=".json" style="display:none"
                 @change="${this._cnFileChosen}">
             </div>
@@ -2170,9 +2451,9 @@ class AdvancedGroupSensorPanel extends LitElement {
         <div class="color-wrap">
           <div class="color-dot" style="background:${COLOR_CSS[value] || "#888"}"></div>
           <select @change="${e => this._set(key, e.target.value)}">
-            ${optional ? html`<option value="">— Default (Lt Gray) —</option>` : ""}
+            ${optional ? html`<option value="">${this._t("— Default (Lt Gray) —")}</option>` : ""}
             ${COLORS.map(c => html`
-              <option value="${c.value}" ?selected="${c.value === value}">${c.label}</option>
+              <option value="${c.value}" ?selected="${c.value === value}">${this._t(c.label)}</option>
             `)}
           </select>
         </div>
@@ -2205,19 +2486,19 @@ class AdvancedGroupSensorPanel extends LitElement {
     return html`
       <div class="group-card">
         <div class="group-header" style="display:flex;align-items:center;justify-content:space-between">
-          <span>Individual Conditions</span>
+          <span>${this._t("Individual Conditions")}</span>
           <button class="expand-btn" @click="${() => this._toggleAllIndividual()}">
-            ${individual.some(({ i }) => this._expandedConditions.has(i)) ? "Collapse All" : "Expand All"}
+            ${individual.some(({ i }) => this._expandedConditions.has(i)) ? this._t("Collapse All") : this._t("Expand All")}
           </button>
         </div>
         <div class="group-body">
           <div class="hint" style="font-style:italic">
-            Monitor a specific entity one at a time. Each condition watches a single device and alerts when it matches your defined value.
+            ${this._t("Monitor a specific entity one at a time. Each condition watches a single device and alerts when it matches your defined value.")}
           </div>
           <button class="add-btn" @click="${() => { this._addCondition(false); this._activeTab = "individual"; }}">
-            <span class="plus">+</span> Add Individual Monitored Device / Entity
+            <span class="plus">+</span> ${this._t("Add Individual Monitored Device / Entity")}
           </button>
-          ${individual.length === 0 ? html`<div class="empty-hint">No individual conditions yet. Add one below.</div>` : ""}
+          ${individual.length === 0 ? html`<div class="empty-hint">${this._t("No individual conditions yet. Add one below.")}</div>` : ""}
           ${individual.map(({ c, i }) => this._renderConditionCard(c, i))}
         </div>
       </div>
@@ -2275,7 +2556,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       });
       this._taskStatus = result.tasks || {};
     } catch (e) {
-      this._error = `Task update failed: ${e.message}`;
+      this._error = this._t("Task update failed: {error}", { error: e.message });
     }
     this.requestUpdate();
   }
@@ -2343,8 +2624,8 @@ class AdvancedGroupSensorPanel extends LitElement {
   // Short repeat word: "weekly", "every 3d". capital=true for the Tasks tab.
   _taskRepeatShort(t, capital = false) {
     const word = {
-      daily: "daily", weekly: "weekly", monthly: "monthly", yearly: "yearly",
-      every_x_days: `every ${t.interval_days || 1}d`,
+      daily: this._t("daily"), weekly: this._t("weekly"), monthly: this._t("monthly"), yearly: this._t("yearly"),
+      every_x_days: this._t("every {days}d", { days: t.interval_days || 1 }),
     }[t.repeat] || t.repeat || "";
     return capital && word ? word[0].toUpperCase() + word.slice(1) : word;
   }
@@ -2353,15 +2634,15 @@ class AdvancedGroupSensorPanel extends LitElement {
   // "3 days late". Days up to 60, then months, then years from 12 months on.
   // Overdue is always days.
   _taskWhenText(status) {
-    if (!status || !status.valid) return "Unsaved";
+    if (!status || !status.valid) return this._t("Unsaved");
     const d = status.days_until_due;
-    const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-    if (d === 0) return "today";
-    if (d < 0) return `${plural(-d, "day")} late`;
-    if (d <= 60) return `in ${plural(d, "day")}`;
+    const plural = (count, one, many) => this._t(count === 1 ? one : many, { count });
+    if (d === 0) return this._t("today");
+    if (d < 0) return plural(-d, "{count} day late", "{count} days late");
+    if (d <= 60) return plural(d, "in {count} day", "in {count} days");
     const months = Math.round(d / 30.44);
-    if (months < 12) return `in ${plural(months, "month")}`;
-    return `in ${plural(Math.round(d / 365.25), "year")}`;
+    if (months < 12) return plural(months, "in {count} month", "in {count} months");
+    return plural(Math.round(d / 365.25), "in {count} year", "in {count} years");
   }
 
   // "2026-11-10" -> "Nov 10" (local date, no timezone shift)
@@ -2381,26 +2662,26 @@ class AdvancedGroupSensorPanel extends LitElement {
     return html`
       <div class="group-card">
         <div class="group-header" style="display:flex;align-items:center;justify-content:space-between">
-          <span>Task Trackers</span>
+          <span>${this._t("Task Trackers")}</span>
           ${tasks.length ? html`
             <button class="expand-btn" @click="${() => this._toggleAllTasks()}">
-              ${tasks.some(t => this._expandedTasks.has(t.id)) ? "Collapse All" : "Expand All"}
+              ${tasks.some(t => this._expandedTasks.has(t.id)) ? this._t("Collapse All") : this._t("Expand All")}
             </button>
           ` : ""}
         </div>
         <div class="group-body">
           <div class="hint" style="font-style:italic">
-            For things Home Assistant can't see you do: meds, workouts, the bank, birthdays.
-            Each task gets a Done button and a days remaining sensor, created when you save.
-            Press Done and the alert clears until the task comes due again. No helpers or YAML needed.
+            ${this._t("For things Home Assistant can't see you do: meds, workouts, the bank, birthdays. Each task gets a Done button and a days remaining sensor, created when you save. Press Done and the alert clears until the task comes due again. No helpers or YAML needed.")}
           </div>
           <div class="hint">
-            <span>Garage doors, windows, locks and other entities clear themselves. Use the Individual <ha-icon class="hint-icon" icon="mdi:radiobox-marked"></ha-icon> tab for those.</span>
+            <span>${this._tParts("Garage doors, windows, locks and other entities clear themselves. Use the Individual {icon} tab for those.", {
+              icon: html`<ha-icon class="hint-icon" icon="mdi:radiobox-marked"></ha-icon>`,
+            })}</span>
           </div>
           <button class="add-btn" @click="${() => this._addTask()}">
-            <span class="plus">+</span> Add Task
+            <span class="plus">+</span> ${this._t("Add Task")}
           </button>
-          ${tasks.length === 0 ? html`<div class="empty-hint">No tasks yet.</div>` : ""}
+          ${tasks.length === 0 ? html`<div class="empty-hint">${this._t("No tasks yet.")}</div>` : ""}
           ${tasks.map((t, i) => this._renderTaskCard(t, i))}
         </div>
       </div>
@@ -2421,9 +2702,9 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="cond-dot ${isPaused ? "paused" : "active"}"></div>
             <div class="cond-summary">
               <div class="cond-name">
-                ${task.name || "New Task"}
-                ${isPaused ? html`<span class="paused-pill">paused</span>` : ""}
-                ${alerting ? html`<span class="and-badge">ALERTING</span>` : ""}
+                ${task.name || this._t("New Task")}
+                ${isPaused ? html`<span class="paused-pill">${this._t("paused")}</span>` : ""}
+                ${alerting ? html`<span class="and-badge">${this._t("ALERTING")}</span>` : ""}
               </div>
               <div class="cond-sub">${this._taskStatusText(task, status)}</div>
             </div>
@@ -2432,23 +2713,23 @@ class AdvancedGroupSensorPanel extends LitElement {
             <button class="task-done-btn ${alerting ? "due" : "early"}"
               ?disabled="${!saved}"
               title="${!saved
-                ? "Save first"
+                ? this._t("Save first")
                 : alerting
-                  ? "Due now: mark done and clear the alert"
-                  : "Not due yet: this covers the next occurrence"}"
+                  ? this._t("Due now: mark done and clear the alert")
+                  : this._t("Not due yet: this covers the next occurrence")}"
               @click="${e => { e.stopPropagation(); this._taskAction(task.id, "task_done"); }}">
-              ${alerting ? "✓ Done" : "Done early"}
+              ${alerting ? this._t("✓ Done") : this._t("Done early")}
             </button>
             ${status && status.can_undo ? html`
               <button class="delete-btn"
-                title="Undo the last Done press"
-                @click="${e => { e.stopPropagation(); this._taskAction(task.id, "task_undo"); }}">Undo</button>
+                title="${this._t("Undo the last Done press")}"
+                @click="${e => { e.stopPropagation(); this._taskAction(task.id, "task_undo"); }}">${this._t("Undo")}</button>
             ` : ""}
             <div class="toggle-unit">
               <div class="mini-toggle ${isPaused ? "off" : ""}"
                 @click="${e => { e.stopPropagation(); this._setTask(index, "paused", !isPaused); }}"></div>
             </div>
-            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteTask(index); }}">Delete</button>
+            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteTask(index); }}">${this._t("Delete")}</button>
             <span class="chevron">${isOpen ? "▴" : "▾"}</span>
           </div>
         </div>
@@ -2456,26 +2737,28 @@ class AdvancedGroupSensorPanel extends LitElement {
         ${isOpen ? html`
           <div class="cond-body">
             ${status && status.valid ? html`
-              <div class="hint">Due ${this._shortDate(status.due_date)} · ${status.last_done ? `last done ${this._shortDate(status.last_done)}` : "never done"}</div>
+              <div class="hint">${status.last_done
+                ? this._t("Due {date} · last done {done}", { date: this._shortDate(status.due_date), done: this._shortDate(status.last_done) })
+                : this._t("Due {date} · never done", { date: this._shortDate(status.due_date) })}</div>
             ` : ""}
             <div class="field">
-              <label>Alert Label <span class="optional">— shown in the sensor when due</span></label>
-              <input type="text" .value="${task.name || ""}" placeholder="e.g. Bailey Medication Due"
+              <label>${this._t("Alert Label")} <span class="optional">${this._t("— shown in the sensor when due")}</span></label>
+              <input type="text" .value="${task.name || ""}" placeholder="${this._t("e.g. Bailey Medication Due")}"
                 @input="${e => this._setTask(index, "name", e.target.value)}">
-              <div class="hint"><em>Renaming a task renames its Done button and days remaining sensor on save. Their entity ids stay the same, so automations and dashboards keep working. Two tasks with the same label get a _2 suffix.</em></div>
+              <div class="hint"><em>${this._t("Renaming a task renames its Done button and days remaining sensor on save. Their entity ids stay the same, so automations and dashboards keep working. Two tasks with the same label get a _2 suffix.")}</em></div>
             </div>
             <div class="trigger-row">
               <div class="op-field">
-                <label>Repeat</label>
+                <label>${this._t("Repeat")}</label>
                 <select class="op-select" @change="${e => this._setTask(index, "repeat", e.target.value)}">
                   ${[["daily","Daily"],["weekly","Weekly"],["every_x_days","Every X days"],["monthly","Monthly"],["yearly","Yearly"]].map(([v, l]) => html`
-                    <option value="${v}" ?selected="${task.repeat === v}">${l}</option>
+                    <option value="${v}" ?selected="${task.repeat === v}">${this._t(l)}</option>
                   `)}
                 </select>
               </div>
               ${task.repeat === "every_x_days" ? html`
                 <div class="field" style="flex:1">
-                  <label>Every how many days</label>
+                  <label>${this._t("Every how many days")}</label>
                   <input type="number" min="1" .value="${String(task.interval_days || 1)}"
                     @input="${e => this._setTask(index, "interval_days", parseInt(e.target.value, 10) || 1)}">
                 </div>
@@ -2484,31 +2767,31 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="field">
               <label>
                 ${task.repeat === "yearly"
-                  ? "Date (birthday, anniversary; the year doesn't matter)"
+                  ? this._t("Date (birthday, anniversary; the year doesn't matter)")
                   : task.repeat === "monthly"
-                    ? html`Day of the month <span class="optional">(optional, pick any date with that day)</span>`
-                    : html`First due date <span class="optional">(optional, used until the first Done)</span>`}
+                    ? html`${this._t("Day of the month")} <span class="optional">${this._t("(optional, pick any date with that day)")}</span>`
+                    : html`${this._t("First due date")} <span class="optional">${this._t("(optional, used until the first Done)")}</span>`}
               </label>
               <input type="date" .value="${task.date || ""}"
                 @input="${e => this._setTask(index, "date", e.target.value)}">
               ${task.repeat === "monthly" ? html`
-                <div class="hint"><em>Set a date to pin the day of the month: the 15th stays the 15th, and a missed one stays overdue until you press Done. Leave it empty to count a month from the last Done, so a late Done pushes the next due date.</em></div>
+                <div class="hint"><em>${this._t("Set a date to pin the day of the month: the 15th stays the 15th, and a missed one stays overdue until you press Done. Leave it empty to count a month from the last Done, so a late Done pushes the next due date.")}</em></div>
               ` : ""}
               ${task.repeat === "yearly" ? html`
-                <div class="hint"><em>Alerts through the day itself, then rolls to next year.</em></div>
+                <div class="hint"><em>${this._t("Alerts through the day itself, then rolls to next year.")}</em></div>
               ` : ""}
             </div>
             <div class="field">
-              <label>Lead days <span class="optional">— start alerting this many days early</span></label>
+              <label>${this._t("Lead days")} <span class="optional">${this._t("— start alerting this many days early")}</span></label>
               <input type="number" min="0" .value="${String(task.lead_days || 0)}"
                 @input="${e => this._setTask(index, "lead_days", parseInt(e.target.value, 10) || 0)}">
-              <div class="hint"><em>Birthday tip: make two yearly tasks with the same date. "Send Mom a Card" with 7 lead days, and "Call Mom" with 0.</em></div>
+              <div class="hint"><em>${this._t("Birthday tip: make two yearly tasks with the same date. \"Send Mom a Card\" with 7 lead days, and \"Call Mom\" with 0.")}</em></div>
             </div>
             <div class="field">
-              <label>Alert time <span class="optional">(optional)</span></label>
+              <label>${this._t("Alert time")} <span class="optional">${this._t("(optional)")}</span></label>
               <input type="time" .value="${task.alert_time || ""}"
                 @input="${e => this._setTask(index, "alert_time", e.target.value)}">
-              <div class="hint"><em>Time of day the task starts alerting. Leave blank for midnight.</em></div>
+              <div class="hint"><em>${this._t("Time of day the task starts alerting. Leave blank for midnight.")}</em></div>
             </div>
           </div>
         ` : ""}
@@ -2523,21 +2806,19 @@ class AdvancedGroupSensorPanel extends LitElement {
     return html`
       <div class="group-card">
         <div class="group-header" style="display:flex;align-items:center;justify-content:space-between">
-          <span>Groups</span>
+          <span>${this._t("Groups")}</span>
           <button class="expand-btn" @click="${() => this._toggleAllSmart()}">
-            ${groups.some(({ i }) => this._expandedConditions.has(i)) ? "Collapse All" : "Expand All"}
+            ${groups.some(({ i }) => this._expandedConditions.has(i)) ? this._t("Collapse All") : this._t("Expand All")}
           </button>
         </div>
         <div class="group-body">
           <div class="hint" style="font-style:italic">
-            Type a keyword to bulk add every matching entity (e.g. lights, doors, battery).
-            All entities with that keyword in their name are included automatically.
-            New devices are picked up without any changes. Individual devices can be excluded from the list below.
+            ${this._t("Type a keyword to bulk add every matching entity (e.g. lights, doors, battery). All entities with that keyword in their name are included automatically. New devices are picked up without any changes. Individual devices can be excluded from the list below.")}
           </div>
-          ${groups.length === 0 ? html`<div class="empty-hint">No smart groups yet. Add one below.</div>` : ""}
+          ${groups.length === 0 ? html`<div class="empty-hint">${this._t("No smart groups yet. Add one below.")}</div>` : ""}
           ${groups.map(({ c, i }) => this._renderSmartGroupCard(c, i))}
           <button class="add-btn" @click="${() => { this._addCondition(true); this._activeTab = "smartgroups"; }}">
-            <span class="plus">+</span> Add Smart Group — bulk add devices by keyword
+            <span class="plus">+</span> ${this._t("Add Smart Group — bulk add devices by keyword")}
           </button>
         </div>
       </div>
@@ -2547,10 +2828,10 @@ class AdvancedGroupSensorPanel extends LitElement {
   _renderConditionCard(condition, index) {
     const isOpen = this._expandedConditions.has(index);
     const isPaused = condition.paused || false;
-    const label = condition.name || condition.entity_id || "New Condition";
+    const label = condition.name || condition.entity_id || this._t("New Condition");
     const sub = condition.entity_id
-      ? `${condition.entity_id} — ${condition.operator || "equals"} — ${condition.trigger_value || ""}`
-      : "Not configured yet";
+      ? `${condition.entity_id} — ${this._t(condition.operator || "equals")} — ${condition.trigger_value || ""}`
+      : this._t("Not configured yet");
     const currentState = this._currentState(condition.entity_id);
     const hasAnd = (condition.and_conditions || []).length > 0;
 
@@ -2562,8 +2843,8 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="cond-summary">
               <div class="cond-name">
                 ${label}
-                ${isPaused ? html`<span class="paused-pill">paused</span>` : ""}
-                ${hasAnd ? html`<span class="and-badge">AND (${condition.and_conditions.length})</span>` : ""}
+                ${isPaused ? html`<span class="paused-pill">${this._t("paused")}</span>` : ""}
+                ${hasAnd ? html`<span class="and-badge">${this._t("AND ({count})", { count: condition.and_conditions.length })}</span>` : ""}
               </div>
               <div class="cond-sub">${sub}</div>
             </div>
@@ -2572,9 +2853,9 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="toggle-unit">
               <div class="mini-toggle ${isPaused ? "off" : ""}"
                 @click="${e => { e.stopPropagation(); this._togglePaused(index); }}"></div>
-              ${isPaused ? html`<span class="toggle-unit-label paused">paused</span>` : html`<span class="toggle-unit-label"></span>`}
+              ${isPaused ? html`<span class="toggle-unit-label paused">${this._t("paused")}</span>` : html`<span class="toggle-unit-label"></span>`}
             </div>
-            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteCondition(index); }}">Delete</button>
+            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteCondition(index); }}">${this._t("Delete")}</button>
             <span class="chevron">${isOpen ? "▴" : "▾"}</span>
           </div>
         </div>
@@ -2582,7 +2863,7 @@ class AdvancedGroupSensorPanel extends LitElement {
         ${isOpen ? html`
           <div class="cond-body">
             <div class="field">
-              <label>Entity</label>
+              <label>${this._t("Entity")}</label>
               ${this._renderEntityPicker(
                 condition.entity_id,
                 (id) => {
@@ -2598,31 +2879,31 @@ class AdvancedGroupSensorPanel extends LitElement {
             </div>
             ${condition.entity_id ? html`
               <div class="state-pill">
-                <span class="state-label">Current state:</span>
+                <span class="state-label">${this._t("Current state:")}</span>
                 <span>${currentState}</span>
               </div>
             ` : ""}
             <div class="field">
-              <label>Attribute <span class="optional">(optional)</span></label>
+              <label>${this._t("Attribute")} <span class="optional">${this._t("(optional)")}</span></label>
               <input type="text" .value="${condition.attribute || ""}"
-                placeholder="Leave empty to use main state"
+                placeholder="${this._t("Leave empty to use main state")}"
                 @input="${e => this._setCondition(index, "attribute", e.target.value)}">
-              <div class="hint"><em>e.g. battery_level — only needed if the value you want is stored in an attribute</em></div>
+              <div class="hint"><em>${this._t("e.g. battery_level — only needed if the value you want is stored in an attribute")}</em></div>
             </div>
             <div class="trigger-row">
               <div class="op-field">
-                <label>Alert when</label>
+                <label>${this._t("Alert when")}</label>
                 ${this._renderOperatorSelect(condition.operator, (val) => this._setCondition(index, "operator", val))}
               </div>
               <div class="field" style="flex:1">
-                <label>Alert value</label>
+                <label>${this._t("Alert value")}</label>
                 <input type="text" class="mono" .value="${condition.trigger_value || ""}"
                   @input="${e => this._setCondition(index, "trigger_value", e.target.value)}">
               </div>
             </div>
-            <div class="exact-warning"><em>ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value. Common values: on · off · open · closed · locked · unlocked · home · away</em></div>
+            <div class="exact-warning"><em>${this._t("ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value. Common values: on · off · open · closed · locked · unlocked · home · away")}</em></div>
             <div class="field">
-              <label>Condition Label <span class="optional">— shown in sensor state when triggered</span></label>
+              <label>${this._t("Condition Label")} <span class="optional">${this._t("— shown in sensor state when triggered")}</span></label>
               <input type="text" .value="${condition.name || ""}"
                 ?disabled="${condition.use_label_template || false}"
                 style="${condition.use_label_template ? 'opacity:0.4;cursor:not-allowed;' : ''}"
@@ -2630,8 +2911,8 @@ class AdvancedGroupSensorPanel extends LitElement {
             </div>
             <div class="toggle-row" style="margin-top:4px;">
               <div>
-                <div class="toggle-label" style="font-size:0.85rem;">Use Jinja2 template for label</div>
-                <div class="toggle-sub">Dynamically include live sensor values in the alert — e.g. Lightning detected — 5 miles away</div>
+                <div class="toggle-label" style="font-size:0.85rem;">${this._t("Use Jinja2 template for label")}</div>
+                <div class="toggle-sub">${this._t("Dynamically include live sensor values in the alert — e.g. Lightning detected — 5 miles away")}</div>
               </div>
               <div class="toggle ${condition.use_label_template ? 'on' : ''}"
                 @click="${() => this._setCondition(index, 'use_label_template', !condition.use_label_template)}">
@@ -2639,21 +2920,21 @@ class AdvancedGroupSensorPanel extends LitElement {
             </div>
             ${condition.use_label_template ? html`
               <div class="field">
-                <label>Jinja2 Template</label>
+                <label>${this._t("Jinja2 Template")}</label>
                 <textarea
                   rows="4"
                   style="width:100%;padding:9px 12px;background:#0d0f18;border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#e2e8f0;font-family:monospace;font-size:0.85rem;outline:none;resize:vertical;line-height:1.5;"
-                  placeholder="${'e.g. multi-line:\n{% set d = states(\'sensor.lightning_distance\') %}\nLightning {{ d }} miles away'}"
+                  placeholder="${this._t("e.g. multi-line:\n{% set d = states('sensor.lightning_distance') %}\nLightning {{ d }} miles away")}"
                   @input="${e => this._setCondition(index, "label_template", e.target.value)}"
                   .value="${condition.label_template || ""}"></textarea>
-                <div class="hint"><em>Use {{ states('sensor.entity_id') }} to insert live values. Full Jinja2 supported — multiple lines allowed. Example: Lightning {{ states('sensor.lightning_distance') }} miles away</em></div>
+                <div class="hint"><em>${this._t("Use {{ states('sensor.entity_id') }} to insert live values. Full Jinja2 supported — multiple lines allowed. Example: Lightning {{ states('sensor.lightning_distance') }} miles away")}</em></div>
               </div>
               <div class="field">
-                <label>Fallback Label <span class="optional">— shown if template fails</span></label>
+                <label>${this._t("Fallback Label")} <span class="optional">${this._t("— shown if template fails")}</span></label>
                 <input type="text" .value="${condition.label_fallback || ""}"
-                  placeholder="e.g. Lightning Detected"
+                  placeholder="${this._t("e.g. Lightning Detected")}"
                   @input="${e => this._setCondition(index, "label_fallback", e.target.value)}">
-                <div class="hint"><em>Displayed if the template renders an error or a sensor is unavailable.</em></div>
+                <div class="hint"><em>${this._t("Displayed if the template renders an error or a sensor is unavailable.")}</em></div>
               </div>
             ` : ""}
             ${this._renderAndSection(condition, index)}
@@ -2671,8 +2952,8 @@ class AdvancedGroupSensorPanel extends LitElement {
     const excluded = new Set(condition.entity_filter_exclude || []);
     const activeCount = allMatched.filter(([id]) => !excluded.has(id)).length;
     const sub = condition.entity_filter
-      ? `${activeCount} / ${allMatched.length} found · ${condition.operator || "equals"} ${condition.trigger_value || ""}`
-      : "Not configured yet";
+      ? `${this._t("{count} / {total} found", { count: activeCount, total: allMatched.length })} · ${this._t(condition.operator || "equals")} ${condition.trigger_value || ""}`
+      : this._t("Not configured yet");
 
     return html`
       <div class="cond-card">
@@ -2681,8 +2962,8 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="cond-dot ${condition.paused ? 'paused' : 'active'}"></div>
             <div class="cond-summary">
               <div class="cond-name">
-                ${condition.entity_filter_name || (condition.entity_filter ? `Smart Group — ${condition.entity_filter}` : "Smart Group")}
-                ${isPaused ? html`<span class="paused-pill">paused</span>` : ""}
+                ${condition.entity_filter_name || (condition.entity_filter ? this._t("Smart Group — {keyword}", { keyword: condition.entity_filter }) : this._t("Smart Group"))}
+                ${isPaused ? html`<span class="paused-pill">${this._t("paused")}</span>` : ""}
               </div>
               <div class="cond-sub">${sub}</div>
             </div>
@@ -2691,9 +2972,9 @@ class AdvancedGroupSensorPanel extends LitElement {
             <div class="toggle-unit">
               <div class="mini-toggle ${isPaused ? "off" : ""}"
                 @click="${e => { e.stopPropagation(); this._togglePaused(index); }}"></div>
-              ${isPaused ? html`<span class="toggle-unit-label paused">paused</span>` : html`<span class="toggle-unit-label"></span>`}
+              ${isPaused ? html`<span class="toggle-unit-label paused">${this._t("paused")}</span>` : html`<span class="toggle-unit-label"></span>`}
             </div>
-            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteCondition(index); }}">Delete</button>
+            <button class="delete-btn" @click="${e => { e.stopPropagation(); this._deleteCondition(index); }}">${this._t("Delete")}</button>
             <span class="chevron">${isOpen ? "▴" : "▾"}</span>
           </div>
         </div>
@@ -2701,25 +2982,25 @@ class AdvancedGroupSensorPanel extends LitElement {
         ${isOpen ? html`
           <div class="cond-body">
             <div class="field">
-              <label>Entity keyword</label>
+              <label>${this._t("Entity keyword")}</label>
               <input type="text" .value="${condition.entity_filter || ""}"
-                placeholder="e.g. battery, door, light"
+                placeholder="${this._t("e.g. battery, door, light")}"
                 @input="${e => this._setCondition(index, "entity_filter", e.target.value)}">
-              <div class="hint"><em>Type any word in the entity ID or device name</em></div>
+              <div class="hint"><em>${this._t("Type any word in the entity ID or device name")}</em></div>
               ${condition.entity_filter ? html`
-                <span class="keyword-count">${allMatched.length} / ${this._allEntityList.length} keyword search</span>
+                <span class="keyword-count">${this._t("{count} / {total} keyword search", { count: allMatched.length, total: this._allEntityList.length })}</span>
               ` : ""}
             </div>
             <div class="field">
-              <label>Custom Group Name <span class="optional">(optional)</span></label>
+              <label>${this._t("Custom Group Name")} <span class="optional">${this._t("(optional)")}</span></label>
               <input type="text" .value="${condition.entity_filter_name || ""}"
-                placeholder="e.g. Doors Open"
+                placeholder="${this._t("e.g. Doors Open")}"
                 @input="${e => this._setCondition(index, "entity_filter_name", e.target.value)}">
             </div>
 
             ${condition.entity_filter ? html`
               <div class="domain-filter">
-                <div class="domain-filter-label">Show only:</div>
+                <div class="domain-filter-label">${this._t("Show only:")}</div>
                 <div class="domain-chips">
                   ${this._getMatchedGroups(condition).map(groupName => {
                     const isActive = this._groupViewFilter[index] === groupName;
@@ -2727,7 +3008,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                     return html`
                       <div class="domain-chip ${chipClass}"
                         @click="${() => this._setGroupViewFilter(index, groupName)}">
-                        ${groupName}
+                        ${this._t(groupName)}
                       </div>
                     `;
                   })}
@@ -2737,7 +3018,7 @@ class AdvancedGroupSensorPanel extends LitElement {
 
             ${condition.entity_filter ? html`
               <div class="mixed-warning">
-                ⚠ All entities in this group must share the same alert value (e.g. on/off, open/closed). Entities with different values must be in separate groups.
+                ${this._t("⚠ All entities in this group must share the same alert value (e.g. on/off, open/closed). Entities with different values must be in separate groups.")}
               </div>
             ` : ""}
 
@@ -2745,15 +3026,15 @@ class AdvancedGroupSensorPanel extends LitElement {
               <div class="entity-list" style="${isPaused ? 'opacity:0.4;pointer-events:none;' : ''}">
                 ${isPaused ? html`
                   <div style="padding:6px 12px;background:rgba(246,173,85,0.1);border-bottom:1px solid rgba(246,173,85,0.2);font-size:0.78rem;color:#f6ad55;font-family:monospace;">
-                    ⏸ Group is paused — entities are not being monitored
+                    ${this._t("⏸ Group is paused — entities are not being monitored")}
                   </div>
                 ` : ""}
                 <div class="entity-list-header">
-                  <span class="entity-list-title">Matching entities in your system</span>
+                  <span class="entity-list-title">${this._t("Matching entities in your system")}</span>
                   <div style="display:flex;align-items:center;gap:8px">
-                    <span class="match-count">${activeCount} / ${allMatched.length} included</span>
-                    <button class="list-action-btn include-all-btn" @click="${() => this._includeFromList(index, visibleList)}">Include All</button>
-                    <button class="list-action-btn exclude-all-btn" @click="${() => this._excludeFromList(index, visibleList)}">Exclude All</button>
+                    <span class="match-count">${this._t("{count} / {total} included", { count: activeCount, total: allMatched.length })}</span>
+                    <button class="list-action-btn include-all-btn" @click="${() => this._includeFromList(index, visibleList)}">${this._t("Include All")}</button>
+                    <button class="list-action-btn exclude-all-btn" @click="${() => this._excludeFromList(index, visibleList)}">${this._t("Exclude All")}</button>
                   </div>
                 </div>
                 ${visibleList.map(([entityId, state]) => {
@@ -2771,7 +3052,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                           <input
                             type="text"
                             class="entity-label-input"
-                            placeholder="Custom alert label (optional)"
+                            placeholder="${this._t("Custom alert label (optional)")}"
                             .value="${customLabel}"
                             @input="${e => this._setEntityLabel(index, entityId, e.target.value)}"
                             @click="${e => e.stopPropagation()}"
@@ -2790,24 +3071,24 @@ class AdvancedGroupSensorPanel extends LitElement {
             ` : ""}
 
             <div class="field">
-              <label>Attribute <span class="optional">(optional)</span></label>
+              <label>${this._t("Attribute")} <span class="optional">${this._t("(optional)")}</span></label>
               <input type="text" .value="${condition.attribute || ""}"
-                placeholder="Leave empty to use main state"
+                placeholder="${this._t("Leave empty to use main state")}"
                 @input="${e => this._setCondition(index, "attribute", e.target.value)}">
-              <div class="hint"><em>e.g. battery_level — only needed if the value you want is stored in an attribute</em></div>
+              <div class="hint"><em>${this._t("e.g. battery_level — only needed if the value you want is stored in an attribute")}</em></div>
             </div>
             <div class="trigger-row">
               <div class="op-field">
-                <label>Alert when</label>
+                <label>${this._t("Alert when")}</label>
                 ${this._renderOperatorSelect(condition.operator, (val) => this._setCondition(index, "operator", val))}
               </div>
               <div class="field" style="flex:1">
-                <label>Alert value</label>
+                <label>${this._t("Alert value")}</label>
                 <input type="text" class="mono" .value="${condition.trigger_value || ""}"
                   @input="${e => this._setCondition(index, "trigger_value", e.target.value)}">
               </div>
             </div>
-            <div class="exact-warning"><em>ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value.</em></div>
+            <div class="exact-warning"><em>${this._t("ⓘ Must match exactly — capitalization matters. Check Developer Tools → States for the exact value.")}</em></div>
           </div>
         ` : ""}
       </div>
@@ -2819,8 +3100,8 @@ class AdvancedGroupSensorPanel extends LitElement {
       const status = this._taskStatus[task.id];
       const paused = !!task.paused;
       return {
-        name: task.name || "New Task",
-        state: paused ? "Paused" : !status ? "Unsaved" : this._taskWhenText(status),
+        name: task.name || this._t("New Task"),
+        state: paused ? this._t("Paused") : !status ? this._t("Unsaved") : this._taskWhenText(status),
         condition: this._taskRepeatShort(task),
         paused,
         alert: !paused && !!(status && status.alerting),
@@ -2840,20 +3121,23 @@ class AdvancedGroupSensorPanel extends LitElement {
 
     return html`
       <div class="overview-key">
-        <span class="overview-key-item"><span class="overview-dot alert"></span> Alerting</span>
-        <span class="overview-key-item"><span class="overview-dot paused"></span> Paused</span>
-        <span class="overview-key-item"><span class="overview-dot ok"></span> OK</span>
+        <span class="overview-key-item"><span class="overview-dot alert"></span> ${this._t("Alerting")}</span>
+        <span class="overview-key-item"><span class="overview-dot paused"></span> ${this._t("Paused")}</span>
+        <span class="overview-key-item"><span class="overview-dot ok"></span> ${this._t("OK")}</span>
       </div>
 
       ${rows.length === 0 && taskRows.length === 0 ? html`
-        <div class="empty-hint" style="padding:12px 4px;font-style:italic">No monitored entities yet. Add conditions in the Individual <ha-icon class="hint-icon" icon="mdi:radiobox-marked"></ha-icon> or Groups <ha-icon class="hint-icon" icon="mdi:google-circles-communities"></ha-icon> tabs.</div>
+        <div class="empty-hint" style="padding:12px 4px;font-style:italic">${this._tParts("No monitored entities yet. Add conditions in the Individual {individual} or Groups {groups} tabs.", {
+          individual: html`<ha-icon class="hint-icon" icon="mdi:radiobox-marked"></ha-icon>`,
+          groups: html`<ha-icon class="hint-icon" icon="mdi:google-circles-communities"></ha-icon>`,
+        })}</div>
       ` : html`
         <div class="overview-scroll-wrap">
           <div class="overview-container">
             <div class="overview-thead">
-              <span>Entity</span>
-              <span>State</span>
-              <span>Condition</span>
+              <span>${this._t("Entity")}</span>
+              <span>${this._t("State")}</span>
+              <span>${this._t("Condition")}</span>
             </div>
             ${domains.map(domain => html`
               <div class="overview-domain-divider">${this._pluralizeDomain(domain)}</div>
@@ -2862,7 +3146,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                   <div class="overview-entity-cell">
                     <span class="overview-entity-name">${row.name}</span>
                     <span class="overview-source-pill">
-                      <span class="overview-source-type">${row.sourceType} —</span>
+                      <span class="overview-source-type">${this._t(row.sourceType)} —</span>
                       <span class="overview-source-name">${row.sourceLabel}</span>
                     </span>
                   </div>
@@ -2872,13 +3156,13 @@ class AdvancedGroupSensorPanel extends LitElement {
               `)}
             `)}
             ${taskRows.length ? html`
-              <div class="overview-domain-divider">Tasks</div>
+              <div class="overview-domain-divider">${this._t("Tasks")}</div>
               ${taskRows.map(row => html`
                 <div class="overview-row ${row.alert ? "row-alert" : row.paused ? "row-paused" : "row-ok"}">
                   <div class="overview-entity-cell">
                     <span class="overview-entity-name">${row.name}</span>
                     <span class="overview-source-pill">
-                      <span class="overview-source-type">Task</span>
+                      <span class="overview-source-type">${this._t("Task")}</span>
                     </span>
                   </div>
                   <span class="overview-state">${row.state}</span>
@@ -2896,11 +3180,11 @@ class AdvancedGroupSensorPanel extends LitElement {
     const andConditions = condition.and_conditions || [];
     return html`
       <div class="and-section">
-        <div class="and-title">AND Condition${andConditions.length > 1 ? "s" : ""}</div>
+        <div class="and-title">${andConditions.length > 1 ? this._t("AND Conditions") : this._t("AND Condition")}</div>
         <div class="and-body">
           ${andConditions.map((ac, ai) => html`
             <div class="field">
-              <label>Entity</label>
+              <label>${this._t("Entity")}</label>
               ${this._renderEntityPicker(
                 ac.entity_id,
                 (id) => this._setAndCondition(condIndex, ai, "entity_id", id),
@@ -2909,33 +3193,33 @@ class AdvancedGroupSensorPanel extends LitElement {
             </div>
             ${ac.entity_id ? html`
               <div class="state-pill">
-                <span class="state-label">Current state:</span>
+                <span class="state-label">${this._t("Current state:")}</span>
                 <span>${this._currentState(ac.entity_id)}</span>
               </div>
             ` : ""}
             <div class="field">
-              <label>Attribute <span class="optional">(optional)</span></label>
+              <label>${this._t("Attribute")} <span class="optional">${this._t("(optional)")}</span></label>
               <input type="text" .value="${ac.attribute || ""}"
-                placeholder="Leave empty to use main state"
+                placeholder="${this._t("Leave empty to use main state")}"
                 @input="${e => this._setAndCondition(condIndex, ai, "attribute", e.target.value)}">
             </div>
             <div class="trigger-row">
               <div class="op-field">
-                <label>Alert when</label>
+                <label>${this._t("Alert when")}</label>
                 ${this._renderOperatorSelect(ac.operator, (val) => this._setAndCondition(condIndex, ai, "operator", val))}
               </div>
               <div class="field" style="flex:1">
-                <label>Alert value</label>
+                <label>${this._t("Alert value")}</label>
                 <input type="text" class="mono" .value="${ac.trigger_value || ""}"
                   @input="${e => this._setAndCondition(condIndex, ai, "trigger_value", e.target.value)}">
               </div>
             </div>
-            <div class="exact-warning"><em>ⓘ Must match exactly — capitalization matters.</em></div>
+            <div class="exact-warning"><em>${this._t("ⓘ Must match exactly — capitalization matters.")}</em></div>
             <div style="display:flex;justify-content:flex-end">
-              <button class="delete-btn" @click="${() => this._deleteAndCondition(condIndex, ai)}">Remove AND Condition</button>
+              <button class="delete-btn" @click="${() => this._deleteAndCondition(condIndex, ai)}">${this._t("Remove AND Condition")}</button>
             </div>
           `)}
-          <button class="add-and" @click="${() => this._addAndCondition(condIndex)}">+ Add AND Condition</button>
+          <button class="add-and" @click="${() => this._addAndCondition(condIndex)}">${this._t("+ Add AND Condition")}</button>
         </div>
       </div>
     `;
