@@ -1,5 +1,5 @@
 /**
- * Advanced Group Sensor Panel v1.1.14
+ * Advanced Group Sensor Panel v1.1.15
  * Style injection + force visibility fix for card-mod compatibility
  */
 
@@ -47,15 +47,15 @@ if (typeof css  !== "function") css  = (strings, ...values) => {
 };
 
 try {
-  console.log('%cAdvanced Group Sensor v1.1.14 → Starting definePanel()', 'color:#39FF14; font-weight:bold');
+  console.log('%cAdvanced Group Sensor v1.1.15 → Starting definePanel()', 'color:#39FF14; font-weight:bold');
   definePanel();
-  console.log('%cAdvanced Group Sensor v1.1.14 → Successfully registered', 'color:#39FF14; font-weight:bold');
+  console.log('%cAdvanced Group Sensor v1.1.15 → Successfully registered', 'color:#39FF14; font-weight:bold');
 } catch (e) {
   console.error('🚨 Advanced Group Sensor PANEL CRASHED during initialization:', e);
   const errorHTML = `
     <div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#1e2535;color:#fc8181;padding:30px 40px;border-radius:16px;border:3px solid #fc8181;z-index:999999;font-family:sans-serif;max-width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.8);">
       <h2 style="margin:0 0 16px 0;color:#fc8181">Advanced Group Sensor Panel Failed to Load</h2>
-      <p style="margin:8px 0">Version 1.1.14</p>
+      <p style="margin:8px 0">Version 1.1.15</p>
       <pre style="background:#000;color:#fff;padding:12px;text-align:left;font-size:13px;overflow:auto;max-height:300px;">${e.message}\n${e.stack ? e.stack.substring(0,800) : ''}</pre>
       <button onclick="location.reload()" style="margin-top:16px;padding:10px 20px;background:#63b3ed;color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:600">Reload Page</button>
     </div>
@@ -1607,7 +1607,7 @@ class AdvancedGroupSensorPanel extends LitElement {
     for (const [idx, cond] of conditions.entries()) {
       if ("entity_filter" in cond) continue;
       if (!cond.entity_id) continue;
-      const state = this._currentState(cond.entity_id);
+      const state = this._conditionValue(cond.entity_id, cond.attribute);
       const friendly = (() => {
         const found = this._allEntityList.find(([id]) => id === cond.entity_id);
         return found ? (found[1].friendly_name || cond.entity_id) : cond.entity_id;
@@ -1616,7 +1616,7 @@ class AdvancedGroupSensorPanel extends LitElement {
         if (cond.paused) return false;
         if (!this._evalCondition(state, cond.operator, cond.trigger_value)) return false;
         for (const ac of (cond.and_conditions || [])) {
-          const acState = this._currentState(ac.entity_id);
+          const acState = this._conditionValue(ac.entity_id, ac.attribute);
           if (!this._evalCondition(acState, ac.operator, ac.trigger_value)) return false;
         }
         return true;
@@ -1642,7 +1642,7 @@ class AdvancedGroupSensorPanel extends LitElement {
       const groupLabel = cond.entity_filter_name || (cond.entity_filter ? `Smart Group: ${cond.entity_filter}` : "Smart Group");
       for (const [entityId, s] of matched) {
         if (excluded.has(entityId)) continue;
-        const state = this._currentState(entityId);
+        const state = this._conditionValue(entityId, cond.attribute);
         const overrides = cond.entity_label_overrides || {};
         const displayName = overrides[entityId] || s.friendly_name || entityId;
         const isAlert = (() => {
@@ -1745,6 +1745,15 @@ class AdvancedGroupSensorPanel extends LitElement {
     return this._hass?.states?.[entityId]?.state || this._states[entityId]?.state || "";
   }
 
+  // The value a condition is checked against: the attribute when the
+  // condition names one (same as the sensor does), otherwise the state.
+  _conditionValue(entityId, attribute) {
+    if (!attribute) return this._currentState(entityId);
+    const attrs = this._hass?.states?.[entityId]?.attributes || this._states[entityId]?.attributes || {};
+    const v = attrs[attribute];
+    return v === undefined || v === null ? "" : String(v);
+  }
+
   _renderHeaderStatus() {
     const entityId = `sensor.${(this._config?.name || "").toLowerCase().replace(/\s+/g, "_")}`;
     const stateObj = this._hass?.states?.[entityId] || this._states?.[entityId];
@@ -1833,7 +1842,7 @@ class AdvancedGroupSensorPanel extends LitElement {
           </div>
 
           <div class="dialog-footer">
-            <span class="version-stamp">pja v1.1.14</span>
+            <span class="version-stamp">pja v1.1.15</span>
             ${this._error ? html`<span class="error-msg">${this._error}</span>` : ""}
             ${this._saved ? html`<span class="saved-msg">✓ Saved</span>` : ""}
             <div class="footer-buttons">
@@ -2551,7 +2560,7 @@ class AdvancedGroupSensorPanel extends LitElement {
     const sub = condition.entity_id
       ? `${condition.entity_id} — ${condition.operator || "equals"} — ${condition.trigger_value || ""}`
       : "Not configured yet";
-    const currentState = this._currentState(condition.entity_id);
+    const currentState = this._conditionValue(condition.entity_id, condition.attribute);
     const hasAnd = (condition.and_conditions || []).length > 0;
 
     return html`
@@ -2761,7 +2770,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                   const customLabel = overrides[entityId] || "";
                   // Same check the Overview tab uses: red when included and matching the alert rule
                   const isAlerting = !condition.paused && !excluded.has(entityId)
-                    && this._evalCondition(this._currentState(entityId), condition.operator, condition.trigger_value);
+                    && this._evalCondition(this._conditionValue(entityId, condition.attribute), condition.operator, condition.trigger_value);
                   return html`
                     <div class="entity-item ${excluded.has(entityId) ? "excluded" : ""}">
                       <div class="entity-info">
@@ -2779,7 +2788,7 @@ class AdvancedGroupSensorPanel extends LitElement {
                         ` : ""}
                       </div>
                       <div class="entity-right">
-                        <span class="state-val ${isAlerting ? "alerting" : ""}">${state.state}</span>
+                        <span class="state-val ${isAlerting ? "alerting" : ""}">${condition.attribute ? this._conditionValue(entityId, condition.attribute) : state.state}</span>
                         <div class="mini-toggle ${excluded.has(entityId) ? "off" : ""}"
                           @click="${() => this._toggleEntityExclude(index, entityId)}"></div>
                       </div>
@@ -2910,7 +2919,7 @@ class AdvancedGroupSensorPanel extends LitElement {
             ${ac.entity_id ? html`
               <div class="state-pill">
                 <span class="state-label">Current state:</span>
-                <span>${this._currentState(ac.entity_id)}</span>
+                <span>${this._conditionValue(ac.entity_id, ac.attribute)}</span>
               </div>
             ` : ""}
             <div class="field">
